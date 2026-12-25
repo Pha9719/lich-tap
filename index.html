@@ -98,6 +98,8 @@
   .ov-day .dt span{display:block;color:var(--muted);font-weight:500;font-size:12px}
   .ov-day.today{background:var(--special-bg);border-radius:8px;padding-left:6px;padding-right:6px}
   .ov-day.rest .ttl{color:var(--muted)}
+  .ov-day.flash{outline:2px solid var(--ink);border-radius:8px;outline-offset:2px}
+  .ov-day{scroll-margin-top:12px}
   .ttl{font-weight:600}
   .ttl.run{color:var(--run)} .ttl.gym{color:var(--gym)}
   .ex{font-size:13px;margin-top:3px;line-height:1.55}
@@ -234,6 +236,17 @@ function dayNotes(s){
 }
 
 function renderMonths(){
+  const el = document.getElementById("months");
+  el.innerHTML = monthsHTML("all");
+  el.querySelectorAll(".mcell[data-d]:not(.out)").forEach(c => c.onclick = () => {
+    sel = c.dataset.d; render();
+    document.getElementById("detail").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+}
+
+// mode: "all" | "gym" | "run"
+function monthsHTML(mode){
+  const showRun = mode !== "gym", showGym = mode !== "run";
   const today = todayVN();
   let h = "";
   let y = parse(first).getUTCFullYear(), mo = parse(first).getUTCMonth();
@@ -249,25 +262,22 @@ function renderMonths(){
     for (let s = m1; parse(s).getUTCMonth() === mo; s = addDays(s,1)){
       const out = s < first || s > last;
       const r = runDays[s], g = gymDays[s];
-      const notes = out ? [] : dayNotes(s);
+      const notes = out ? [] : mode === "all" ? dayNotes(s)
+        : mode === "run" ? [r && r.note].filter(Boolean)
+        : [g && !(g && !g.session && isLabelNote(g.note)) && g.note].filter(Boolean);
       let inner = `<div class="d"><span>${parse(s).getUTCDate()}</span>${notes.length?`<span class="x" title="${esc(notes.join(" | "))}">!</span>`:""}</div>`;
       if (!out){
-        if (r && r.type && r.type !== "rest") inner += `<span class="t run${r.type==="optional"?" opt":""}"><span class="ic">🏃 </span>${esc(runLabel(r))}</span>`;
-        if (g && g.session) inner += `<span class="t gym${g.optional?" opt":""}"><span class="ic">🏋️ </span>${esc(gymLabel(g))}${g.optional?" ?":""}</span>`;
+        if (showRun && r && r.type && r.type !== "rest") inner += `<span class="t run${r.type==="optional"?" opt":""}"><span class="ic">🏃 </span>${esc(runLabel(r))}</span>`;
+        if (showGym && g && g.session) inner += `<span class="t gym${g.optional?" opt":""}"><span class="ic">🏋️ </span>${esc(gymLabel(g))}${g.optional?" ?":""}</span>`;
         // note text only on days without a session (holidays, Tết…); otherwise the "!" is enough
-        if (notes.length && !(r && r.type && r.type !== "rest") && !(g && g.session)) inner += `<span class="t sp">${esc(notes[0].length > 38 ? notes[0].slice(0,36)+"…" : notes[0])}</span>`;
+        if (notes.length && !(showRun && r && r.type && r.type !== "rest") && !(showGym && g && g.session)) inner += `<span class="t sp">${esc(notes[0].length > 38 ? notes[0].slice(0,36)+"…" : notes[0])}</span>`;
       }
-      h += `<div class="mcell${out?" out":""}${s===sel?" sel":""}${s===today?" istoday":""}" data-d="${s}">${inner}</div>`;
+      h += `<div class="mcell${out?" out":""}${mode==="all" && s===sel?" sel":""}${s===today?" istoday":""}" data-d="${s}">${inner}</div>`;
     }
     h += `</div></section>`;
     mo++; if (mo > 11){ mo = 0; y++; }
   }
-  const el = document.getElementById("months");
-  el.innerHTML = h;
-  el.querySelectorAll(".mcell[data-d]:not(.out)").forEach(c => c.onclick = () => {
-    sel = c.dataset.d; render();
-    document.getElementById("detail").scrollIntoView({behavior:"smooth", block:"start"});
-  });
+  return h;
 }
 
 function renderWeekNote(){
@@ -334,7 +344,7 @@ function renderGymOverview(){
       if (s < first || s > last) continue;
       const g = gymDays[s] || {};
       const sess = g.session ? (GYM.sessions || {})[g.session] || {} : null;
-      h += `<div class="ov-day${s===today?" today":""}${sess?"":" rest"}">${dayLabel(s)}<div>`;
+      h += `<div id="row-${s}" class="ov-day${s===today?" today":""}${sess?"":" rest"}">${dayLabel(s)}<div>`;
       if (sess){
         const t = g.title || sess.name || g.session;
         h += `<div class="ttl gym">${esc(t)}${g.optional && !/tùy chọn/i.test(t)?" (tùy chọn)":""}${sess.duration_min?` <span class="meta">· ~${sess.duration_min} phút</span>`:""}</div>`;
@@ -367,7 +377,7 @@ function renderRunOverview(){
       if (s < first || s > last) continue;
       const r = runDays[s] || {};
       const isRun = r.type && r.type !== "rest";
-      h += `<div class="ov-day${s===today?" today":""}${isRun?"":" rest"}">${dayLabel(s)}<div>`;
+      h += `<div id="row-${s}" class="ov-day${s===today?" today":""}${isRun?"":" rest"}">${dayLabel(s)}<div>`;
       if (isRun){
         const meta = [r.km ? `${r.km} km` : "", r.duration_min ? `~${r.duration_min} phút` : ""].filter(Boolean).join(" · ");
         h += `<div class="ttl run">${esc(r.title)}${r.type==="optional" && !/tùy chọn/i.test(r.title||"")?" (tùy chọn)":""}${meta?` <span class="meta">· ${esc(meta)}</span>`:""}</div>`;
@@ -390,10 +400,20 @@ function route(){
   for (const [id, key] of [["tab-day",""],["tab-gym","gym"],["tab-run","chay"]])
     document.getElementById(id).classList.toggle("on", v === key || (key === "" && v !== "gym" && v !== "chay"));
   if (v === "gym" || v === "chay"){
-    ov.innerHTML = v === "gym" ? renderGymOverview() : renderRunOverview();
+    const mode = v === "gym" ? "gym" : "run";
+    ov.innerHTML = `<div class="legend"><span><span class="pill ${mode}">${mode==="gym"?"🏋️ Gym":"🏃 Chạy"}</span></span><span>Bấm một ngày để nhảy xuống chi tiết</span></div>`
+      + monthsHTML(mode)
+      + `<h2 style="font-size:17px;margin:22px 0 4px">Chi tiết từng ngày</h2>`
+      + (mode === "gym" ? renderGymOverview() : renderRunOverview());
     ov.hidden = false; dv.hidden = true;
-    const t = ov.querySelector(".ov-day.today");
-    if (t) t.scrollIntoView({block:"center"});
+    ov.querySelectorAll(".mcell[data-d]:not(.out)").forEach(c => c.onclick = () => {
+      const row = document.getElementById("row-" + c.dataset.d);
+      if (!row) return;
+      ov.querySelectorAll(".ov-day.flash").forEach(x => x.classList.remove("flash"));
+      row.classList.add("flash");
+      row.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+    window.scrollTo(0,0);
   } else {
     ov.hidden = true; dv.hidden = false;
   }
