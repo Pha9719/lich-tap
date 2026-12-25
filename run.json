@@ -1,65 +1,103 @@
 {
     "updated":  "2026-12-25",
+    "goals":  {
+                  "km_target":  1000,
+                  "km_counted_before":  0,
+                  "km_counted_asof":  "2026-12-25",
+                  "km_start_date":  "2026-12-21",
+                  "km_eta":  "~giữa–cuối 7/2027 (?) nếu không đứt chuỗi; mốc 6 tháng (~20/6/2027) sẽ không kịp, dự kiến lúc đó ~750–800 km (?)",
+                  "marathon":  {
+                                   "name":  null,
+                                   "date":  "cuối 7 – giữa 8/2027 (?), chưa chọn giải",
+                                   "target":  null
+                               },
+                  "phase_note":  "Giai đoạn nền (base) của block FM: đưa Pha từ 0 lên 26 km/tuần, chạy dài từ 6 lên 12 km và đo VMA để có vùng tim/pace thật. Hết 28/2 phải giữ được 3 buổi/tuần đều đặn, vì tháng 3–7 cần tăng lên ~50–58 km/tuần và chạy dài 30+ km thì mới đủ cho FM."
+              },
+    "routine":  {
+                    "warmup":  "5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Buổi có drill: thêm A-skip, B-skip, nâng cao gối, mỗi bài 2 × 20 m.",
+                    "cooldown":  "5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                    "rules":  "Chạy dễ = nói được thành câu, HR TB ≤125 (?) (mốc chạy dễ thật 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Nhìn HR và hơi thở, không nhìn pace. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm đang ~140). Strides = 4 × 20 giây tăng tốc êm lên ~85%, đi bộ về hồi. Ngủ \u003c6h đêm trước: rút còn 30 phút chạy dễ hoặc nghỉ. Bỏ buổi thì bỏ, không dồn km bù. Đau bất thường thì dừng. Không chạy ngày Lower; ngày sau Lower chỉ chạy dễ."
+                },
     "weeks":  [
                   {
                       "week_start":  "2026-12-21",
                       "label":  "Tuần 21/12 – Chưa chạy",
                       "total_km":  0,
-                      "note":  "Chỉ tính 25–27/12. Pha dời chạy sang đầu 1/2027, không KPI."
+                      "note":  "Chỉ tính 25–27/12. Pha dời chạy sang đầu 1/2027, không KPI.",
+                      "purpose":  "Chưa chạy: lộ trình 1000 km đứng ở 0 km.",
+                      "cum_km":  0
                   },
                   {
                       "week_start":  "2026-12-28",
                       "label":  "Tuần 28/12 – Khởi động lại",
                       "total_km":  5,
-                      "note":  "Chỉ 1 buổi dễ CN 3/1 sau ~4 tuần nghỉ kể từ HM 6/12. Lễ 1/1."
+                      "note":  "Chỉ 1 buổi dễ CN 3/1 sau ~4 tuần nghỉ kể từ HM 6/12. Lễ 1/1.",
+                      "purpose":  "Khởi động lại sau ~4 tuần nghỉ: 1 buổi dễ để kiểm tra chân, km đầu tiên của lộ trình 1000 km.",
+                      "cum_km":  5
                   },
                   {
                       "week_start":  "2027-01-04",
                       "label":  "Tuần 4/1 – Xây nền 1",
                       "total_km":  16,
-                      "note":  "3 buổi, toàn chạy dễ. Thay cho mốc 22 km cũ vì đã nghỉ 4 tuần."
+                      "note":  "3 buổi, toàn chạy dễ. Thay cho mốc 22 km cũ vì đã nghỉ 4 tuần.",
+                      "purpose":  "Xây nền aerobic cho FM: lấy lại nhịp 3 buổi/tuần, chạy dài 6 km.",
+                      "cum_km":  21
                   },
                   {
                       "week_start":  "2027-01-11",
                       "label":  "Tuần 11/1 – Xây nền 2",
                       "total_km":  18,
-                      "note":  "Thêm strides T5."
+                      "note":  "Thêm strides T5.",
+                      "purpose":  "Xây nền aerobic cho FM: chạy dài 8 km, thêm strides giữ bước chạy nhẹ.",
+                      "cum_km":  39
                   },
                   {
                       "week_start":  "2027-01-18",
                       "label":  "Tuần 18/1 – Xây nền 3 + test VMA",
                       "total_km":  20,
-                      "note":  "Test VMA 6 phút T3 19/1 (cần ngủ ≥6h30). Gym có thể dùng mẫu D nếu muốn chân tươi, không bắt buộc."
+                      "note":  "Test VMA 6 phút T3 19/1 (cần ngủ ≥6h30). Gym có thể dùng mẫu D nếu muốn chân tươi, không bắt buộc.",
+                      "purpose":  "Đo VMA để có vùng tim/pace thật cho cả block FM; chạy dài giữ 8 km.",
+                      "cum_km":  59
                   },
                   {
                       "week_start":  "2027-01-25",
                       "label":  "Tuần 25/1 – Xây nền 4",
                       "total_km":  22,
-                      "note":  "Chạy dài 10 km đầu tiên sau HM."
+                      "note":  "Chạy dài 10 km đầu tiên sau HM.",
+                      "purpose":  "Chạy dài 10 km đầu tiên sau HM: mốc nền sức bền cho FM.",
+                      "cum_km":  81
                   },
                   {
                       "week_start":  "2027-02-01",
                       "label":  "Tuần 1/2 – GIẢM TẢI + Tết",
                       "total_km":  16,
-                      "note":  "Giảm tải trùng sát Tết. Giao thừa T6 5/2, mùng 1 T7 6/2. CN 7/2 tùy chọn (5 km tính cả tùy chọn)."
+                      "note":  "Giảm tải trùng sát Tết. Giao thừa T6 5/2, mùng 1 T7 6/2. CN 7/2 tùy chọn (5 km tính cả tùy chọn).",
+                      "purpose":  "Giảm tải để hấp thụ 4 tuần xây nền, trùng sát Tết.",
+                      "cum_km":  97
                   },
                   {
                       "week_start":  "2027-02-08",
                       "label":  "Tuần 8/2 – Nghỉ Tết (?)",
                       "total_km":  22,
-                      "note":  "Pha nghỉ làm cả tuần (?): chạy sáng được. Chưa rõ về quê/đi xa: giữ 3 buổi, đổi ngày được, không chạy 2 ngày liền, không bù."
+                      "note":  "Pha nghỉ làm cả tuần (?): chạy sáng được. Chưa rõ về quê/đi xa: giữ 3 buổi, đổi ngày được, không chạy 2 ngày liền, không bù.",
+                      "purpose":  "Giữ chuỗi 3 buổi trong Tết, không để đứt như 12/2026; chạy dài 10 km.",
+                      "cum_km":  119
                   },
                   {
                       "week_start":  "2027-02-15",
                       "label":  "Tuần 15/2 – Xây nền 5",
                       "total_km":  24,
-                      "note":  "Đi làm lại. Buổi chất lượng nhẹ đầu tiên (fartlek T3)."
+                      "note":  "Đi làm lại. Buổi chất lượng nhẹ đầu tiên (fartlek T3). Chạy dài 11 km (thay 10 km) để tăng đều 10 → 11 → 12.",
+                      "purpose":  "Bắt đầu cường độ nhẹ (fartlek) để chuẩn bị tempo/pace FM sau này; chạy dài 11 km.",
+                      "cum_km":  143
                   },
                   {
                       "week_start":  "2027-02-22",
                       "label":  "Tuần 22/2 – Xây nền 6",
                       "total_km":  26,
-                      "note":  "Chạy dài 12 km. Tuần 1/3 sẽ là giảm tải."
+                      "note":  "Chạy dài 12 km. Tuần 1/3 sẽ là giảm tải.",
+                      "purpose":  "Chạy dài 12 km, dài nhất giai đoạn: chạm 169 km, làm nền để tháng 3 lên 28–32 km/tuần.",
+                      "cum_km":  169
                   }
               ],
     "days":  [
@@ -150,7 +188,8 @@
                      "title":  "Chạy dễ 5 km",
                      "km":  5,
                      "duration_min":  58,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dễ 5 km (~48 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "why":  "Buổi đầu sau HM: kiểm tra chân, mở lại thói quen chạy; 5 km đầu tiên của lộ trình 1000 km.",
+                     "details":  "Chạy dễ 5 km (~48 phút). Chỉ cần chạy xong mà còn dư sức.",
                      "note":  "Buổi chạy ĐẦU TIÊN sau HM 6/12 (~4 tuần nghỉ), Pha dời chạy sang đầu 1/2027. Mục tiêu duy nhất: chạy xong mà thấy còn dư sức. Chạy được sáng CN thì tốt."
                  },
                  {
@@ -168,7 +207,8 @@
                      "title":  "Chạy dễ 5 km",
                      "km":  5,
                      "duration_min":  58,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dễ 5 km (~48 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "why":  "Chạy dễ xây nền aerobic, thứ quyết định FM nhiều hơn tốc độ.",
+                     "details":  "Chạy dễ 5 km (~48 phút).",
                      "note":  "Tối, xong trước 21h30."
                  },
                  {
@@ -186,7 +226,8 @@
                      "title":  "Chạy dễ 5 km + drill",
                      "km":  5,
                      "duration_min":  58,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. True Chạy dễ 5 km (~48 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "why":  "Drill sửa cadence chạy chậm (~140) để chạy dài đỡ tốn sức.",
+                     "details":  "Drill sau khởi động. Chạy dễ 5 km (~48 phút).",
                      "note":  "Tối, xong trước 21h30."
                  },
                  {
@@ -213,7 +254,8 @@
                      "title":  "Chạy dài 6 km",
                      "km":  6,
                      "duration_min":  68,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dài, sáng sớm (xuất phát trước ~6h30 cho mát). Dễ đều từ đầu đến cuối, HR ≤125–130 (?), nửa sau KHÔNG nhanh hơn nửa đầu (bài học HM 6/12). Mang nước; chạy \u003e60 phút thì uống 150–200 ml mỗi ~20 phút. Chạy 6 km (~58 phút). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "why":  "Chạy dài đầu chu kỳ: bước 1 trên đường lên 30+ km trước FM.",
+                     "details":  "Sáng sớm, xuất phát trước ~6h30. Chạy dài 6 km (~58 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu.",
                      "note":  "Chạy dài đầu tiên của chu kỳ, ngắn có chủ ý."
                  },
                  {
@@ -231,7 +273,8 @@
                      "title":  "Chạy dễ 5 km",
                      "km":  5,
                      "duration_min":  58,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dễ 5 km (~48 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "why":  "Thêm km dễ, giữ chuỗi 3 buổi/tuần: đều quan trọng hơn nhiều.",
+                     "details":  "Chạy dễ 5 km (~48 phút).",
                      "note":  ""
                  },
                  {
@@ -249,7 +292,8 @@
                      "title":  "Chạy dễ 5 km + drill + strides",
                      "km":  5,
                      "duration_min":  58,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. True Chạy dễ 5 km (~48 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). True Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "why":  "Strides giữ bước nhẹ, nhanh mà không thêm mệt; drill cho cadence.",
+                     "details":  "Drill sau khởi động. Chạy dễ 5 km (~48 phút), cuối buổi 4 × 20 giây strides.",
                      "note":  "Bắt đầu có strides."
                  },
                  {
@@ -276,7 +320,8 @@
                      "title":  "Chạy dài 8 km",
                      "km":  8,
                      "duration_min":  87,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dài, sáng sớm (xuất phát trước ~6h30 cho mát). Dễ đều từ đầu đến cuối, HR ≤125–130 (?), nửa sau KHÔNG nhanh hơn nửa đầu (bài học HM 6/12). Mang nước; chạy \u003e60 phút thì uống 150–200 ml mỗi ~20 phút. Chạy 8 km (~77 phút). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "why":  "Tăng thời gian trên chân, tập giữ pace đều (bài học HM 6/12 vỡ nửa sau).",
+                     "details":  "Sáng sớm, xuất phát trước ~6h30. Chạy dài 8 km (~77 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Chạy \u003e60 phút: uống 150–200 ml mỗi ~20 phút.",
                      "note":  ""
                  },
                  {
@@ -294,7 +339,8 @@
                      "title":  "Test VMA 6 phút (~6 km tổng)",
                      "km":  6,
                      "duration_min":  50,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Thêm 10 phút chạy dễ + drill A/B-skip + 3 × 20 giây strides. TEST: chạy HẾT SỨC ĐỀU trong 6 phút trên đường phẳng (hoặc sân điền kinh), ghi lại quãng đường (m) và HR max. Đừng xuất phát quá nhanh: 2 phút đầu ~90%, 2 phút cuối dồn hết. Sau test: đi bộ 3 phút + chạy rất chậm 10 phút. Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Gửi số (quãng đường 6 phút, HR TB/max) để HLV tính VMA và vùng tim/pace cho các buổi chất lượng.",
+                     "why":  "Đo VMA để có vùng tim và pace thật cho mọi buổi chất lượng và pace FM.",
+                     "details":  "Sau khởi động: 10 phút chạy dễ + drill + 3 × 20 giây strides. TEST: chạy hết sức ĐỀU 6 phút trên đường phẳng/sân, 2 phút đầu ~90%, 2 phút cuối dồn hết. Ghi quãng đường (m) và HR TB/max. Sau test: đi bộ 3 phút + chạy rất chậm 10 phút. Gửi số cho HLV.",
                      "note":  "Chỉ test nếu đêm trước ngủ ≥6h30 và chân không mỏi; không đạt thì đổi chỗ với buổi T5 21/1 (T3 chạy dễ 6 km, T5 test). Cần đồng hồ ghi đúng quãng đường (GPS ổn định)."
                  },
                  {
@@ -312,7 +358,8 @@
                      "title":  "Chạy dễ 6 km + drill + strides",
                      "km":  6,
                      "duration_min":  67,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. True Chạy dễ 6 km (~57 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). True Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "why":  "Chạy dễ hồi phục sau test, giữ km tuần.",
+                     "details":  "Drill sau khởi động. Chạy dễ 6 km (~57 phút), cuối buổi 4 × 20 giây strides.",
                      "note":  ""
                  },
                  {
@@ -339,7 +386,8 @@
                      "title":  "Chạy dài 8 km",
                      "km":  8,
                      "duration_min":  87,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dài, sáng sớm (xuất phát trước ~6h30 cho mát). Dễ đều từ đầu đến cuối, HR ≤125–130 (?), nửa sau KHÔNG nhanh hơn nửa đầu (bài học HM 6/12). Mang nước; chạy \u003e60 phút thì uống 150–200 ml mỗi ~20 phút. Chạy 8 km (~77 phút). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "why":  "Chạy dài 8 km lần 2: củng cố trước khi lên 10 km.",
+                     "details":  "Sáng sớm, xuất phát trước ~6h30. Chạy dài 8 km (~77 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Chạy \u003e60 phút: uống 150–200 ml mỗi ~20 phút.",
                      "note":  ""
                  },
                  {
@@ -357,7 +405,8 @@
                      "title":  "Chạy dễ 6 km",
                      "km":  6,
                      "duration_min":  67,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dễ 6 km (~57 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "why":  "Chạy dễ nền aerobic, giữ chuỗi.",
+                     "details":  "Chạy dễ 6 km (~57 phút).",
                      "note":  ""
                  },
                  {
@@ -375,7 +424,8 @@
                      "title":  "Chạy dễ 6 km + drill + strides",
                      "km":  6,
                      "duration_min":  67,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. True Chạy dễ 6 km (~57 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). True Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "why":  "Drill + strides: kỹ thuật và cadence cho chạy dài.",
+                     "details":  "Drill sau khởi động. Chạy dễ 6 km (~57 phút), cuối buổi 4 × 20 giây strides.",
                      "note":  ""
                  },
                  {
@@ -402,7 +452,8 @@
                      "title":  "Chạy dài 10 km",
                      "km":  10,
                      "duration_min":  106,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dài, sáng sớm (xuất phát trước ~6h30 cho mát). Dễ đều từ đầu đến cuối, HR ≤125–130 (?), nửa sau KHÔNG nhanh hơn nửa đầu (bài học HM 6/12). Mang nước; chạy \u003e60 phút thì uống 150–200 ml mỗi ~20 phút. Chạy 10 km (~96 phút). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "why":  "Chạy dài 10 km đầu tiên sau HM: mốc nền cho FM.",
+                     "details":  "Sáng sớm, xuất phát trước ~6h30. Chạy dài 10 km (~96 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Mang nước, uống 150–200 ml mỗi ~20 phút.",
                      "note":  "Chạy dài 10 km đầu tiên kể từ HM."
                  },
                  {
@@ -420,7 +471,8 @@
                      "title":  "Chạy dễ 6 km",
                      "km":  6,
                      "duration_min":  67,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dễ 6 km (~57 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "why":  "Tuần giảm tải: giữ cảm giác chạy, để cơ thể hấp thụ 4 tuần tải.",
+                     "details":  "Chạy dễ 6 km (~57 phút).",
                      "note":  "Tuần giảm tải + sát Tết."
                  },
                  {
@@ -438,7 +490,8 @@
                      "title":  "Chạy dễ 5 km + drill",
                      "km":  5,
                      "duration_min":  58,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. True Chạy dễ 5 km (~48 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "why":  "Giữ nhịp trước Tết; bản rút gọn 30 phút vẫn tính đạt.",
+                     "details":  "Drill sau khởi động. Chạy dễ 5 km (~48 phút).",
                      "note":  "Sát Tết (28 tháng Chạp (?)), có thể bận dọn nhà/sắm Tết: bản rút gọn 30 phút vẫn tính là đạt."
                  },
                  {
@@ -465,7 +518,8 @@
                      "title":  "Tùy chọn: chạy dễ 5 km (mùng 2 Tết)",
                      "km":  5,
                      "duration_min":  58,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dễ 5 km hoặc 30–45 phút theo cảm giác. Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "why":  "Tùy chọn: giữ chuỗi trong Tết, không bắt buộc.",
+                     "details":  "Chạy dễ 5 km hoặc 30–45 phút theo cảm giác.",
                      "note":  "Mùng 2 Tết. Thay buổi chạy dài bằng buổi dễ tùy chọn. Đi chúc Tết, ngủ thất thường thì bỏ, không bù."
                  },
                  {
@@ -483,7 +537,8 @@
                      "title":  "Chạy dễ 6 km",
                      "km":  6,
                      "duration_min":  67,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dễ 6 km (~57 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "why":  "Không để Tết làm đứt chuỗi như 2 tuần 0 km hồi 12/2026.",
+                     "details":  "Chạy dễ 6 km (~57 phút).",
                      "note":  "Mùng 4 Tết, đang nghỉ làm (?): chạy SÁNG 6h–7h thay vì tối nếu dậy được. Về quê/đi xa: chạy cung đường bất kỳ, đổi ngày được nhưng không chạy 2 ngày liền."
                  },
                  {
@@ -501,7 +556,8 @@
                      "title":  "Chạy dễ 6 km + drill + strides",
                      "km":  6,
                      "duration_min":  67,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. True Chạy dễ 6 km (~57 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). True Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "why":  "Drill + strides: giữ kỹ thuật trong tuần nghỉ.",
+                     "details":  "Drill sau khởi động. Chạy dễ 6 km (~57 phút), cuối buổi 4 × 20 giây strides.",
                      "note":  "Mùng 6 Tết, đang nghỉ làm (?): ưu tiên chạy sáng."
                  },
                  {
@@ -528,7 +584,8 @@
                      "title":  "Chạy dài 10 km",
                      "km":  10,
                      "duration_min":  106,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dài, sáng sớm (xuất phát trước ~6h30 cho mát). Dễ đều từ đầu đến cuối, HR ≤125–130 (?), nửa sau KHÔNG nhanh hơn nửa đầu (bài học HM 6/12). Mang nước; chạy \u003e60 phút thì uống 150–200 ml mỗi ~20 phút. Chạy 10 km (~96 phút). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "why":  "Chạy dài 10 km: giữ mốc chạy dài, không lùi sau Tết.",
+                     "details":  "Sáng sớm, xuất phát trước ~6h30. Chạy dài 10 km (~96 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Mang nước, uống 150–200 ml mỗi ~20 phút.",
                      "note":  "Mùng 9 Tết, ngày nghỉ cuối (?). Nếu ăn nhậu Tết nhiều, ngủ ít: rút còn 8 km, không bỏ hẳn."
                  },
                  {
@@ -546,7 +603,8 @@
                      "title":  "Fartlek nhẹ 7 km: 6 × 1 phút khó vừa",
                      "km":  7,
                      "duration_min":  68,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. 2 km chạy dễ + drill A/B-skip. Phần chính: 6 × (1 phút khó vừa / 2 phút chạy chậm). \u0027Khó vừa\u0027 = vùng tim/pace tính từ test VMA 19/1; chưa có test thì theo cảm giác RPE 7/10, nói được 2–3 chữ. Còn lại chạy dễ cho đủ 7 km. Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "why":  "Cường độ nhẹ đầu tiên: làm quen chạy nhanh hơn, chuẩn bị tempo và pace FM.",
+                     "details":  "2 km chạy dễ + drill. Phần chính: 6 × (1 phút khó vừa / 2 phút chạy chậm). Khó vừa = vùng từ test VMA 19/1; chưa có test thì RPE 7/10, nói được 2–3 chữ. Còn lại chạy dễ cho đủ 7 km.",
                      "note":  "Buổi chất lượng đầu tiên. Đau/mỏi bất thường thì chuyển thành chạy dễ."
                  },
                  {
@@ -561,10 +619,11 @@
                  {
                      "date":  "2027-02-18",
                      "type":  "easy",
-                     "title":  "Chạy dễ 7 km + drill + strides",
-                     "km":  7,
-                     "duration_min":  76,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. True Chạy dễ 7 km (~66 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). True Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "title":  "Chạy dễ 6 km + drill + strides",
+                     "km":  6,
+                     "duration_min":  67,
+                     "why":  "Chạy dễ + strides sau buổi fartlek, giữ tỷ lệ 80/20.",
+                     "details":  "Drill sau khởi động. Chạy dễ 6 km (~57 phút), cuối buổi 4 × 20 giây strides.",
                      "note":  "Đi làm lại tuần đầu sau Tết (?)."
                  },
                  {
@@ -588,11 +647,12 @@
                  {
                      "date":  "2027-02-21",
                      "type":  "long",
-                     "title":  "Chạy dài 10 km",
-                     "km":  10,
-                     "duration_min":  106,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dài, sáng sớm (xuất phát trước ~6h30 cho mát). Dễ đều từ đầu đến cuối, HR ≤125–130 (?), nửa sau KHÔNG nhanh hơn nửa đầu (bài học HM 6/12). Mang nước; chạy \u003e60 phút thì uống 150–200 ml mỗi ~20 phút. Chạy 10 km (~96 phút). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
-                     "note":  ""
+                     "title":  "Chạy dài 11 km",
+                     "km":  11,
+                     "duration_min":  116,
+                     "why":  "Chạy dài 11 km: tăng ~1 km/tuần, đúng nhịp để lên 30+ km trước FM.",
+                     "details":  "Sáng sớm, xuất phát trước ~6h30. Chạy dài 11 km (~106 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Mang nước, uống 150–200 ml mỗi ~20 phút.",
+                     "note":  "Tăng 10 → 11 → 12 km thay vì nhảy 10 → 12."
                  },
                  {
                      "date":  "2027-02-22",
@@ -609,7 +669,8 @@
                      "title":  "Fartlek 7 km: 5 × 2 phút khó vừa",
                      "km":  7,
                      "duration_min":  68,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. 2 km chạy dễ + drill. Phần chính: 5 × (2 phút khó vừa / 2 phút chạy chậm), cùng mức gắng sức tuần trước (vùng từ test VMA hoặc RPE 7/10). Còn lại chạy dễ cho đủ 7 km. Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "why":  "Fartlek dài hơn (2 phút): tăng sức chịu ở cường độ vừa.",
+                     "details":  "2 km chạy dễ + drill. Phần chính: 5 × (2 phút khó vừa / 2 phút chạy chậm), cùng mức gắng sức tuần trước. Còn lại chạy dễ cho đủ 7 km.",
                      "note":  ""
                  },
                  {
@@ -627,7 +688,8 @@
                      "title":  "Chạy dễ 7 km + drill + strides",
                      "km":  7,
                      "duration_min":  76,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. True Chạy dễ 7 km (~66 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). True Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "why":  "Chạy dễ + strides, giữ km tuần trước chạy dài 12 km.",
+                     "details":  "Drill sau khởi động. Chạy dễ 7 km (~66 phút), cuối buổi 4 × 20 giây strides.",
                      "note":  ""
                  },
                  {
@@ -654,7 +716,8 @@
                      "title":  "Chạy dài 12 km",
                      "km":  12,
                      "duration_min":  125,
-                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dài, sáng sớm (xuất phát trước ~6h30 cho mát). Dễ đều từ đầu đến cuối, HR ≤125–130 (?), nửa sau KHÔNG nhanh hơn nửa đầu (bài học HM 6/12). Mang nước; chạy \u003e60 phút thì uống 150–200 ml mỗi ~20 phút. Chạy 12 km (~115 phút). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "why":  "Chạy dài 12 km, dài nhất giai đoạn: nền để tháng 3 lên 13–16 km.",
+                     "details":  "Sáng sớm, xuất phát trước ~6h30. Chạy dài 12 km (~115 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Mang nước, uống 150–200 ml mỗi ~20 phút.",
                      "note":  "Chạy dài 12 km, dài nhất của giai đoạn. Tuần sau (1/3) là tuần giảm tải."
                  }
              ]

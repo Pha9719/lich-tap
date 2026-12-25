@@ -18,7 +18,34 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
     font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-  main{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+  main{max-width:1040px;margin:0 auto;padding:16px 14px 48px}
+  .month{margin:16px 0}
+  .month h2{font-size:17px;margin:0 0 6px}
+  .mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .mcell{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px;min-height:92px;
+    cursor:pointer;font-size:12px;line-height:1.3;overflow:hidden}
+  .mcell.empty{background:transparent;border:0;cursor:default}
+  .mcell.out{opacity:.35;cursor:default}
+  .mcell.sel{outline:2px solid var(--ink)}
+  .mcell.istoday{border:2px solid var(--special)}
+  .mcell .d{font-weight:700;font-size:13px;display:flex;justify-content:space-between}
+  .mcell .d .x{color:var(--special)}
+  .mcell .t{display:block;margin-top:3px;border-radius:4px;padding:2px 4px}
+  .mcell .t.run{background:var(--run-bg);color:var(--run)}
+  .mcell .t.gym{background:var(--gym-bg);color:var(--gym)}
+  .mcell .t.sp{color:var(--special);padding:1px 2px;font-size:11px}
+  .mcell .t.opt{opacity:.75;font-style:italic}
+  .goalcard h3{margin:0 0 6px;font-size:16px}
+  .bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0}
+  .bar > i{display:block;height:100%;background:var(--run)}
+  .bar > i.b{background:var(--run-bg)}
+  .goalgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+  .why{font-size:13px;color:var(--run);margin:2px 0 4px}
+  @media (max-width:600px){
+    .mcell{min-height:70px;padding:3px;font-size:10.5px}
+    .mcell .t{padding:1px 2px}
+    .mcell .ic, .mcell .t.sp{display:none}
+  }
   h1{font-size:20px;margin:4px 0 2px}
   .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
   .nav{display:flex;gap:8px;align-items:center;margin:10px 0}
@@ -83,7 +110,7 @@
   <h1>Lịch tập chạy + gym</h1>
   <div class="sub" id="range">Đang tải…</div>
   <nav class="tabs">
-    <a href="#" id="tab-day">Hôm nay</a>
+    <a href="#" id="tab-day">Tổng quan</a>
     <a href="#gym" id="tab-gym">Giáo án Gym</a>
     <a href="#chay" id="tab-run">Giáo án Chạy</a>
   </nav>
@@ -91,27 +118,25 @@
   <div id="overview" hidden></div>
 
   <div id="dayview">
+  <div id="goals"></div>
+
+  <div class="legend">
+    <span><span class="pill run">🏃 Chạy</span></span>
+    <span><span class="pill gym">🏋️ Gym</span></span>
+    <span><span class="pill special">! Lưu ý / ngày đặc biệt</span></span>
+    <span>Bấm một ngày để xem chi tiết bên dưới</span>
+  </div>
+  <div id="months"></div>
+
+  <div id="detail">
   <div class="nav">
     <button id="prev" aria-label="Ngày trước">‹</button>
     <button id="todayBtn">Hôm nay</button>
     <div class="grow" id="selLabel"></div>
     <button id="next" aria-label="Ngày sau">›</button>
   </div>
-
   <div id="day" class="card"></div>
-
-  <div class="nav">
-    <button id="wprev" aria-label="Tuần trước">‹ Tuần</button>
-    <div class="grow" id="weekLabel"></div>
-    <button id="wnext" aria-label="Tuần sau">Tuần ›</button>
-  </div>
-  <div class="week" id="wdays"></div>
-  <div class="week" id="week"></div>
   <div class="weeknote" id="weeknote"></div>
-  <div class="legend">
-    <span><span class="pill run">Chạy</span></span>
-    <span><span class="pill gym">Gym</span></span>
-    <span><span class="pill special">Ngày đặc biệt</span></span>
   </div>
   </div>
 
@@ -149,7 +174,7 @@ function renderDay(){
   const tags = [];
   if (r && r.type && r.type !== "rest") tags.push(`<span class="pill run">Chạy</span>`);
   if (g && g.session) tags.push(`<span class="pill gym">Gym</span>`);
-  if ((r && r.note) || (g && g.note)) tags.push(`<span class="pill special">Lưu ý</span>`);
+  if (dayNotes(sel).length) tags.push(`<span class="pill special">Lưu ý</span>`);
   h += `<div>${tags.join(" ")}</div></div>`;
 
   // Run
@@ -159,7 +184,13 @@ function renderDay(){
     if (r.km) m.push(`${r.km} km`);
     if (r.duration_min) m.push(`~${r.duration_min} phút`);
     if (m.length) h += `<div class="meta">${esc(m.join(" · "))}</div>`;
+    if (r.why) h += `<div class="why">🎯 ${esc(r.why)}</div>`;
     if (r.details) h += `<div>${esc(r.details)}</div>`;
+    const R = RUN.routine;
+    if (R){
+      const rr = [R.warmup && `<b>Khởi động:</b> ${esc(R.warmup)}`, R.cooldown && `<b>Kết thúc:</b> ${esc(R.cooldown)}`, R.rules && `<b>Luật:</b> ${esc(R.rules)}`].filter(Boolean);
+      if (rr.length) h += `<div class="meta" style="margin-top:6px">${rr.join("<br>")}</div>`;
+    }
     h += `</div>`;
   }
   // Gym
@@ -180,35 +211,102 @@ function renderDay(){
   if ((!r || !r.type || r.type === "rest") && !(g && g.session)){
     h += `<div class="block"><h3>😴 Nghỉ</h3><div class="meta">Không có buổi chạy hay gym.</div></div>`;
   }
-  const notes = [r && r.note, g && g.note].filter(Boolean);
-  for (const n of notes) h += `<div class="note">${esc(n)}</div>`;
+  for (const n of dayNotes(sel)) h += `<div class="note">${esc(n)}</div>`;
   el.innerHTML = h;
 }
 
-function renderWeek(){
-  const m = mondayOf(sel);
-  document.getElementById("weekLabel").textContent = `${short(m)} – ${short(addDays(m,6))}`;
-  document.getElementById("wdays").innerHTML = ["T2","T3","T4","T5","T6","T7","CN"].map(x=>`<div class="wd">${x}</div>`).join("");
+const RUN_SHORT = {easy:"Dễ", long:"Dài", quality:"Chất lượng", optional:"Tùy chọn", race:"Thi đấu", test:"Test"};
+function runLabel(r){
+  if (/test/i.test(r.title || "")) return `Test${r.km ? " ~"+r.km+" km" : ""}`;
+  return `${RUN_SHORT[r.type] || "Chạy"}${r.km ? " "+r.km+" km" : ""}`;
+}
+function gymLabel(g){
+  const s = (GYM.sessions || {})[g.session] || {};
+  let n = (s.name || g.session).replace(/\s*\(.*?\)\s*/g," ").replace(/\s*\+\s*core/i," +core").trim();
+  if (/giảm tải/i.test(s.name || "")) n += " ↓";
+  return n;
+}
+// a rest-day gym note that is only a weekday label ("T6", "CN chạy dài") says nothing
+const isLabelNote = n => /^(T\d|CN)(\s+chạy(\s+dài)?)?$/i.test((n||"").trim());
+function dayNotes(s){
+  const r = runDays[s], g = gymDays[s];
+  return [r && r.note, g && !(g && !g.session && isLabelNote(g.note)) && g.note].filter(Boolean);
+}
+
+function renderMonths(){
+  const today = todayVN();
   let h = "";
-  for (let i=0;i<7;i++){
-    const s = addDays(m,i), r = runDays[s], g = gymDays[s];
-    const out = s < first || s > last;
-    let inner = `<div class="d">${parse(s).getUTCDate()}</div>`;
-    if (r && r.type && r.type !== "rest") inner += `<span class="t run">${esc(r.km ? r.km+" km" : "Chạy")}</span>`;
-    if (g && g.session) inner += `<span class="t gym">${esc(g.session)}${g.optional?"?":""}</span>`;
-    if ((r && r.note) || (g && g.note)) inner += `<span class="t sp">!</span>`;
-    h += `<div class="cell${s===sel?" sel":""}${out?" out":""}${s===todayVN()?" istoday":""}" data-d="${s}">${inner}</div>`;
+  let y = parse(first).getUTCFullYear(), mo = parse(first).getUTCMonth();
+  const ly = parse(last).getUTCFullYear(), lm = parse(last).getUTCMonth();
+  while (y < ly || (y === ly && mo <= lm)){
+    let m1 = `${y}-${String(mo+1).padStart(2,"0")}-01`;
+    // first month: start at the week the plan starts, not at day 1
+    if (mondayOf(first) > m1) m1 = mondayOf(first);
+    const lead = (dow(m1)+6)%7;
+    h += `<section class="month"><h2>Tháng ${mo+1}/${y}</h2><div class="mgrid">`;
+    h += ["T2","T3","T4","T5","T6","T7","CN"].map(x=>`<div class="wd">${x}</div>`).join("");
+    for (let i=0;i<lead;i++) h += `<div class="mcell empty"></div>`;
+    for (let s = m1; parse(s).getUTCMonth() === mo; s = addDays(s,1)){
+      const out = s < first || s > last;
+      const r = runDays[s], g = gymDays[s];
+      const notes = out ? [] : dayNotes(s);
+      let inner = `<div class="d"><span>${parse(s).getUTCDate()}</span>${notes.length?`<span class="x" title="${esc(notes.join(" | "))}">!</span>`:""}</div>`;
+      if (!out){
+        if (r && r.type && r.type !== "rest") inner += `<span class="t run${r.type==="optional"?" opt":""}"><span class="ic">🏃 </span>${esc(runLabel(r))}</span>`;
+        if (g && g.session) inner += `<span class="t gym${g.optional?" opt":""}"><span class="ic">🏋️ </span>${esc(gymLabel(g))}${g.optional?" ?":""}</span>`;
+        // note text only on days without a session (holidays, Tết…); otherwise the "!" is enough
+        if (notes.length && !(r && r.type && r.type !== "rest") && !(g && g.session)) inner += `<span class="t sp">${esc(notes[0].length > 38 ? notes[0].slice(0,36)+"…" : notes[0])}</span>`;
+      }
+      h += `<div class="mcell${out?" out":""}${s===sel?" sel":""}${s===today?" istoday":""}" data-d="${s}">${inner}</div>`;
+    }
+    h += `</div></section>`;
+    mo++; if (mo > 11){ mo = 0; y++; }
   }
-  document.getElementById("week").innerHTML = h;
-  document.querySelectorAll("#week .cell:not(.out)").forEach(c => c.onclick = () => { sel = c.dataset.d; render(); });
+  const el = document.getElementById("months");
+  el.innerHTML = h;
+  el.querySelectorAll(".mcell[data-d]:not(.out)").forEach(c => c.onclick = () => {
+    sel = c.dataset.d; render();
+    document.getElementById("detail").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+}
+
+function renderWeekNote(){
   const rw = findWeek(RUN.weeks, sel), gw = findWeek(GYM.weeks, sel);
   const parts = [];
-  if (rw) parts.push(`Chạy: ${rw.label ? esc(rw.label)+" · " : ""}${rw.total_km != null ? esc(rw.total_km)+" km" : ""}${rw.note ? " — "+esc(rw.note) : ""}`);
-  if (gw) parts.push(`Gym: mẫu tuần ${esc(gw.template)}${gw.reason ? " — "+esc(gw.reason) : ""}`);
+  if (rw) parts.push(`<b>Chạy tuần ${short(mondayOf(sel))}:</b> ${rw.label ? esc(rw.label)+" · " : ""}${rw.total_km != null ? esc(rw.total_km)+" km" : ""}${rw.cum_km != null ? ` (cộng dồn ${esc(rw.cum_km)} km)` : ""}${rw.purpose ? " — 🎯 "+esc(rw.purpose) : rw.note ? " — "+esc(rw.note) : ""}`);
+  if (gw) parts.push(`<b>Gym:</b> mẫu tuần ${esc(gw.template)}${gw.reason ? " — "+esc(gw.reason) : ""}`);
   document.getElementById("weeknote").innerHTML = parts.join("<br>");
 }
 
-function render(){ renderDay(); renderWeek(); }
+function renderGoals(){
+  const G = RUN.goals;
+  const el = document.getElementById("goals");
+  if (!G){ el.innerHTML = ""; return; }
+  const today = todayVN();
+  const target = G.km_target || 1000;
+  const before = Number(G.km_counted_before) || 0;
+  const planned = (RUN.days||[]).reduce((a,d)=>a+(Number(d.km)||0),0);
+  const plannedToDate = (RUN.days||[]).filter(d=>d.date<=today).reduce((a,d)=>a+(Number(d.km)||0),0);
+  const pct = x => Math.min(100, x/target*100).toFixed(1);
+  let h = `<div class="card goalcard"><div class="goalgrid">`;
+  h += `<div><h3>🎯 ${target} km</h3>
+    <div class="bar"><i style="width:${pct(before+plannedToDate)}%"></i></div>
+    <div class="meta">${before ? `Đã tính trước: ${before} km${G.km_counted_asof?` (tới ${esc(G.km_counted_asof)})`:""}. ` : ""}Theo kế hoạch tới hôm nay: ${(before+plannedToDate).toFixed(0)} km. Hết lịch này (${short(last)}): ${(before+planned).toFixed(0)}/${target} km.${G.km_eta ? ` Dự kiến chạm ${target} km: ${esc(G.km_eta)}.` : ""}</div>
+    <div class="meta">Số theo kế hoạch, chưa phải km đã chạy thật.</div></div>`;
+  const M = G.marathon || {};
+  let cd = "";
+  if (M.date && /^\d{4}-\d{2}-\d{2}$/.test(M.date)){
+    const days = Math.round((parse(M.date) - parse(today))/86400000);
+    cd = ` · còn ${days} ngày (~${Math.round(days/7)} tuần)`;
+  }
+  h += `<div><h3>🏁 Full Marathon</h3>
+    <div class="meta">${esc([M.name, M.date ? "ngày "+M.date : null, M.target ? "mục tiêu "+M.target : null].filter(Boolean).join(" · ") || "Chưa chốt giải/ngày")}${cd}</div>
+    ${G.phase_note ? `<div style="margin-top:6px;font-size:13.5px">${esc(G.phase_note)}</div>` : ""}</div>`;
+  h += `</div></div>`;
+  el.innerHTML = h;
+}
+
+function render(){ renderDay(); renderMonths(); renderWeekNote(); }
 
 function weekStarts(){
   const out = [];
@@ -255,10 +353,15 @@ function renderGymOverview(){
 
 function renderRunOverview(){
   const today = todayVN();
-  let h = `<div class="card"><div class="meta">Mỗi ngày ghi rõ buổi chạy, quãng đường và cách chạy.</div></div>`;
+  const G = RUN.goals || {}, R = RUN.routine;
+  let h = `<div class="card"><div class="meta">Mỗi ngày ghi rõ buổi chạy, quãng đường, mục đích và cách chạy.</div>`;
+  if (G.phase_note) h += `<div style="margin-top:6px">🏁 ${esc(G.phase_note)}</div>`;
+  if (R) h += `<div class="meta" style="margin-top:6px">${[R.warmup && `<b>Khởi động mọi buổi:</b> ${esc(R.warmup)}`, R.cooldown && `<b>Kết thúc:</b> ${esc(R.cooldown)}`, R.rules && `<b>Luật:</b> ${esc(R.rules)}`].filter(Boolean).join("<br>")}</div>`;
+  h += `</div>`;
   for (const m of weekStarts()){
     const w = findWeek(RUN.weeks, m);
-    h += `<div class="ov-week"><h3>Tuần ${short(m)} – ${short(addDays(m,6))}${w && w.total_km != null ? ` · ${esc(w.total_km)} km` : ""}</h3>${w ? `<div class="meta">${esc([w.label, w.note].filter(Boolean).join(" — "))}</div>` : ""}</div><div class="card">`;
+    const head = w ? [w.total_km != null ? `${w.total_km} km` : "", w.cum_km != null ? `cộng dồn ${w.cum_km} km` : ""].filter(Boolean).join(" · ") : "";
+    h += `<div class="ov-week"><h3>Tuần ${short(m)} – ${short(addDays(m,6))}${head ? " · "+esc(head) : ""}</h3>${w ? `<div class="meta">${esc([w.label, w.note].filter(Boolean).join(" — "))}</div>${w.purpose ? `<div class="why">🎯 ${esc(w.purpose)}</div>` : ""}` : ""}</div><div class="card">`;
     for (let i=0;i<7;i++){
       const s = addDays(m,i);
       if (s < first || s > last) continue;
@@ -267,7 +370,8 @@ function renderRunOverview(){
       h += `<div class="ov-day${s===today?" today":""}${isRun?"":" rest"}">${dayLabel(s)}<div>`;
       if (isRun){
         const meta = [r.km ? `${r.km} km` : "", r.duration_min ? `~${r.duration_min} phút` : ""].filter(Boolean).join(" · ");
-        h += `<div class="ttl run">${esc(r.title)}${r.type==="optional"?" (tùy chọn)":""}${meta?` <span class="meta">· ${esc(meta)}</span>`:""}</div>`;
+        h += `<div class="ttl run">${esc(r.title)}${r.type==="optional" && !/tùy chọn/i.test(r.title||"")?" (tùy chọn)":""}${meta?` <span class="meta">· ${esc(meta)}</span>`:""}</div>`;
+        if (r.why) h += `<div class="why">🎯 ${esc(r.why)}</div>`;
         if (r.details) h += `<div class="ex">${esc(r.details)}</div>`;
       } else {
         h += `<div class="ttl">${esc(r.title || "Nghỉ chạy")}</div>`;
@@ -313,9 +417,8 @@ async function load(){
     document.getElementById("foot").textContent = `Cập nhật: chạy ${RUN.updated || "?"} · gym ${GYM.updated || "?"}. Lịch là kế hoạch, mệt/ốm thì theo luật của HLV.`;
     document.getElementById("prev").onclick = () => { sel = clamp(addDays(sel,-1)); render(); };
     document.getElementById("next").onclick = () => { sel = clamp(addDays(sel,1)); render(); };
-    document.getElementById("wprev").onclick = () => { sel = clamp(addDays(sel,-7)); render(); };
-    document.getElementById("wnext").onclick = () => { sel = clamp(addDays(sel,7)); render(); };
     document.getElementById("todayBtn").onclick = () => { sel = clamp(todayVN()); render(); };
+    renderGoals();
     render();
     window.addEventListener("hashchange", route);
     route();
