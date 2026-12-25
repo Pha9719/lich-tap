@@ -105,6 +105,12 @@
   .ex{font-size:13px;margin-top:3px;line-height:1.55}
   .ex b{font-weight:600}
   .sess-card h4{margin:0 0 4px;font-size:15px;color:var(--gym)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+  .chips a{text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:8px;padding:6px 10px;font-size:13.5px}
+  .chips a.on{border-color:var(--gym);background:var(--gym-bg);color:var(--gym);font-weight:600}
+  .chips a .cur{font-size:11px;color:var(--gym);margin-left:4px}
+  .pday h3{margin:0 0 2px;font-size:16px;color:var(--gym)}
 </style>
 </head>
 <body>
@@ -115,6 +121,7 @@
     <a href="#" id="tab-day">Tổng quan</a>
     <a href="#gym" id="tab-gym">Giáo án Gym</a>
     <a href="#chay" id="tab-run">Giáo án Chạy</a>
+    <a href="#giaoan" id="tab-prog">5 bộ giáo án Gym</a>
   </nav>
 
   <div id="overview" hidden></div>
@@ -394,12 +401,54 @@ function renderRunOverview(){
   return h;
 }
 
+let PROGS = null;
+function renderPrograms(pid){
+  if (!PROGS) return `<div class="card meta">Chưa có dữ liệu 5 bộ giáo án.</div>`;
+  const list = PROGS.programs || [];
+  const p = list.find(x => x.id === pid) || list.find(x => x.is_current) || list[0];
+  if (!p) return `<div class="card meta">Chưa có dữ liệu.</div>`;
+  let h = `<div class="chips">` + list.map(x =>
+    `<a href="#giaoan/${esc(x.id)}" class="${x.id===p.id?"on":""}">${esc(x.name)} · ${esc(x.sessions_per_week)} buổi${x.is_current?`<span class="cur">● đang tập</span>`:""}</a>`).join("") + `</div>`;
+  h += `<div class="card"><h2 style="font-size:18px;margin:0 0 4px">${esc(p.name)} — ${esc(p.sessions_per_week)} buổi/tuần</h2>`;
+  if (p.summary) h += `<div>${esc(p.summary)}</div>`;
+  const meta = [p.week_layout && `<b>Xếp tuần:</b> ${esc(p.week_layout)}`, p.variants && `<b>Biến thể:</b> ${esc(p.variants)}`].filter(Boolean);
+  if (meta.length) h += `<div class="meta" style="margin-top:6px">${meta.join("<br>")}</div>`;
+  h += `</div>`;
+  const variants = [...new Set((p.days || []).map(d => d.variant || ""))];
+  if (variants.length > 1){
+    h += `<div class="chips">` + variants.map(v => `<a href="#v-${esc(p.id)}-${esc(v)}" onclick="document.getElementById('v-${esc(p.id)}-${esc(v)}').scrollIntoView({behavior:'smooth'});return false">Biến thể ${esc(v)}${p.is_current && p.current_variant===v?`<span class="cur">● đang tập</span>`:""}</a>`).join("") + `</div>`;
+  }
+  let lastV = null;
+  for (const d of p.days || []){
+    if (variants.length > 1 && d.variant !== lastV){
+      lastV = d.variant;
+      h += `<h2 id="v-${esc(p.id)}-${esc(d.variant||"")}" style="font-size:16px;margin:20px 0 2px;scroll-margin-top:12px">Biến thể ${esc(d.variant)}${p.is_current && p.current_variant===d.variant?" · đang tập":""}</h2>`;
+    }
+    h += `<div class="card pday"><h3>${esc(d.name)}${d.weekday?` <span class="meta">· ${esc(d.weekday)}</span>`:""}</h3>${d.focus?`<div class="meta">${esc(d.focus)}</div>`:""}`;
+    h += `<table><thead><tr><th>Bài</th><th>Set×rep</th><th>RIR</th><th>Nghỉ</th></tr></thead><tbody>`;
+    for (const e of d.exercises || []){
+      const name = e.video ? `<a href="${esc(e.video)}" target="_blank" rel="noopener">${esc(e.name)} ▶</a>` : esc(e.name);
+      const more = (e.more_videos || []).map(m => ` · <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label || "video 2")} ▶</a>`).join("");
+      h += `<tr><td>${name}${more}${e.notes?`<div class="meta">${esc(e.notes)}</div>`:""}</td><td class="n">${esc(e.sets)}×${esc(e.reps)}</td><td class="n">${esc(e.rir ?? "")}</td><td class="n">${esc(e.rest ?? "")}</td></tr>`;
+    }
+    h += `</tbody></table></div>`;
+  }
+  if ((PROGS.rules || []).length) h += `<div class="card"><h3 style="margin:0 0 4px;font-size:15px">Quy tắc chung</h3><ul style="margin:0;padding-left:18px">${PROGS.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>`;
+  h += `<div class="meta">Bấm tên bài có ▶ để mở video hướng dẫn. Nguồn: bộ giáo án Foundation, ghi chú tóm tắt lại bởi HLV.</div>`;
+  return h;
+}
+
 function route(){
   const v = location.hash.replace("#","");
   const ov = document.getElementById("overview"), dv = document.getElementById("dayview");
-  for (const [id, key] of [["tab-day",""],["tab-gym","gym"],["tab-run","chay"]])
-    document.getElementById(id).classList.toggle("on", v === key || (key === "" && v !== "gym" && v !== "chay"));
-  if (v === "gym" || v === "chay"){
+  const isProg = v === "giaoan" || v.startsWith("giaoan/");
+  for (const [id, key] of [["tab-day",""],["tab-gym","gym"],["tab-run","chay"],["tab-prog","giaoan"]])
+    document.getElementById(id).classList.toggle("on", key === "giaoan" ? isProg : v === key || (key === "" && v !== "gym" && v !== "chay" && !isProg));
+  if (isProg){
+    ov.innerHTML = renderPrograms(v.split("/")[1]);
+    ov.hidden = false; dv.hidden = true;
+    window.scrollTo(0,0);
+  } else if (v === "gym" || v === "chay"){
     const mode = v === "gym" ? "gym" : "run";
     ov.innerHTML = `<div class="legend"><span><span class="pill ${mode}">${mode==="gym"?"🏋️ Gym":"🏃 Chạy"}</span></span><span>Bấm một ngày để nhảy xuống chi tiết</span></div>`
       + monthsHTML(mode)
@@ -424,6 +473,7 @@ async function load(){
   try{
     const [r, g] = await Promise.all([fetch("run.json",{cache:"no-store"}).then(x=>x.json()), fetch("gym.json",{cache:"no-store"}).then(x=>x.json())]);
     RUN = r; GYM = g;
+    try { const pr = await fetch("programs.json",{cache:"no-store"}); if (pr.ok) PROGS = await pr.json(); } catch(_) {}
     for (const d of RUN.days || []) {
       // stray "True"/"False" tokens left by a script in some details: drop them
       if (d.details) d.details = d.details.replace(/\s*\b(True|False)\b\s*/g, " ").trim();
