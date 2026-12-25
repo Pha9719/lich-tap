@@ -1,0 +1,661 @@
+{
+    "updated":  "2026-12-25",
+    "weeks":  [
+                  {
+                      "week_start":  "2026-12-21",
+                      "label":  "Tuần 21/12 – Chưa chạy",
+                      "total_km":  0,
+                      "note":  "Chỉ tính 25–27/12. Pha dời chạy sang đầu 1/2027, không KPI."
+                  },
+                  {
+                      "week_start":  "2026-12-28",
+                      "label":  "Tuần 28/12 – Khởi động lại",
+                      "total_km":  5,
+                      "note":  "Chỉ 1 buổi dễ CN 3/1 sau ~4 tuần nghỉ kể từ HM 6/12. Lễ 1/1."
+                  },
+                  {
+                      "week_start":  "2027-01-04",
+                      "label":  "Tuần 4/1 – Xây nền 1",
+                      "total_km":  16,
+                      "note":  "3 buổi, toàn chạy dễ. Thay cho mốc 22 km cũ vì đã nghỉ 4 tuần."
+                  },
+                  {
+                      "week_start":  "2027-01-11",
+                      "label":  "Tuần 11/1 – Xây nền 2",
+                      "total_km":  18,
+                      "note":  "Thêm strides T5."
+                  },
+                  {
+                      "week_start":  "2027-01-18",
+                      "label":  "Tuần 18/1 – Xây nền 3 + test VMA",
+                      "total_km":  20,
+                      "note":  "Test VMA 6 phút T3 19/1 (cần ngủ ≥6h30). Gym có thể dùng mẫu D nếu muốn chân tươi, không bắt buộc."
+                  },
+                  {
+                      "week_start":  "2027-01-25",
+                      "label":  "Tuần 25/1 – Xây nền 4",
+                      "total_km":  22,
+                      "note":  "Chạy dài 10 km đầu tiên sau HM."
+                  },
+                  {
+                      "week_start":  "2027-02-01",
+                      "label":  "Tuần 1/2 – GIẢM TẢI + Tết",
+                      "total_km":  16,
+                      "note":  "Giảm tải trùng sát Tết. Giao thừa T6 5/2, mùng 1 T7 6/2. CN 7/2 tùy chọn (5 km tính cả tùy chọn)."
+                  },
+                  {
+                      "week_start":  "2027-02-08",
+                      "label":  "Tuần 8/2 – Nghỉ Tết (?)",
+                      "total_km":  22,
+                      "note":  "Pha nghỉ làm cả tuần (?): chạy sáng được. Chưa rõ về quê/đi xa: giữ 3 buổi, đổi ngày được, không chạy 2 ngày liền, không bù."
+                  },
+                  {
+                      "week_start":  "2027-02-15",
+                      "label":  "Tuần 15/2 – Xây nền 5",
+                      "total_km":  24,
+                      "note":  "Đi làm lại. Buổi chất lượng nhẹ đầu tiên (fartlek T3)."
+                  },
+                  {
+                      "week_start":  "2027-02-22",
+                      "label":  "Tuần 22/2 – Xây nền 6",
+                      "total_km":  26,
+                      "note":  "Chạy dài 12 km. Tuần 1/3 sẽ là giảm tải."
+                  }
+              ],
+    "days":  [
+                 {
+                     "date":  "2026-12-25",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  "Giáng sinh. Pha dời chạy sang đầu 1/2027 (báo 25/12): tuần này không chạy, không đặt KPI chạy."
+                 },
+                 {
+                     "date":  "2026-12-26",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2026-12-27",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  "Không chạy dài (chưa bắt đầu lại)."
+                 },
+                 {
+                     "date":  "2026-12-28",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2026-12-29",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2026-12-30",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2026-12-31",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  "Giao thừa Dương lịch."
+                 },
+                 {
+                     "date":  "2027-01-01",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy (tùy chọn: đi bộ 30 phút)",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  "Nghỉ lễ Tết Dương lịch. Tùy chọn: đi bộ nhanh 30 phút cho quen lại."
+                 },
+                 {
+                     "date":  "2027-01-02",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-03",
+                     "type":  "easy",
+                     "title":  "Chạy dễ 5 km",
+                     "km":  5,
+                     "duration_min":  58,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dễ 5 km (~48 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "note":  "Buổi chạy ĐẦU TIÊN sau HM 6/12 (~4 tuần nghỉ), Pha dời chạy sang đầu 1/2027. Mục tiêu duy nhất: chạy xong mà thấy còn dư sức. Chạy được sáng CN thì tốt."
+                 },
+                 {
+                     "date":  "2027-01-04",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-05",
+                     "type":  "easy",
+                     "title":  "Chạy dễ 5 km",
+                     "km":  5,
+                     "duration_min":  58,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dễ 5 km (~48 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "note":  "Tối, xong trước 21h30."
+                 },
+                 {
+                     "date":  "2027-01-06",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-07",
+                     "type":  "easy",
+                     "title":  "Chạy dễ 5 km + drill",
+                     "km":  5,
+                     "duration_min":  58,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. True Chạy dễ 5 km (~48 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "note":  "Tối, xong trước 21h30."
+                 },
+                 {
+                     "date":  "2027-01-08",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-09",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-10",
+                     "type":  "long",
+                     "title":  "Chạy dài 6 km",
+                     "km":  6,
+                     "duration_min":  68,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dài, sáng sớm (xuất phát trước ~6h30 cho mát). Dễ đều từ đầu đến cuối, HR ≤125–130 (?), nửa sau KHÔNG nhanh hơn nửa đầu (bài học HM 6/12). Mang nước; chạy \u003e60 phút thì uống 150–200 ml mỗi ~20 phút. Chạy 6 km (~58 phút). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "note":  "Chạy dài đầu tiên của chu kỳ, ngắn có chủ ý."
+                 },
+                 {
+                     "date":  "2027-01-11",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-12",
+                     "type":  "easy",
+                     "title":  "Chạy dễ 5 km",
+                     "km":  5,
+                     "duration_min":  58,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dễ 5 km (~48 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-13",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-14",
+                     "type":  "easy",
+                     "title":  "Chạy dễ 5 km + drill + strides",
+                     "km":  5,
+                     "duration_min":  58,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. True Chạy dễ 5 km (~48 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). True Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "note":  "Bắt đầu có strides."
+                 },
+                 {
+                     "date":  "2027-01-15",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-16",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-17",
+                     "type":  "long",
+                     "title":  "Chạy dài 8 km",
+                     "km":  8,
+                     "duration_min":  87,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dài, sáng sớm (xuất phát trước ~6h30 cho mát). Dễ đều từ đầu đến cuối, HR ≤125–130 (?), nửa sau KHÔNG nhanh hơn nửa đầu (bài học HM 6/12). Mang nước; chạy \u003e60 phút thì uống 150–200 ml mỗi ~20 phút. Chạy 8 km (~77 phút). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-18",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-19",
+                     "type":  "quality",
+                     "title":  "Test VMA 6 phút (~6 km tổng)",
+                     "km":  6,
+                     "duration_min":  50,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Thêm 10 phút chạy dễ + drill A/B-skip + 3 × 20 giây strides. TEST: chạy HẾT SỨC ĐỀU trong 6 phút trên đường phẳng (hoặc sân điền kinh), ghi lại quãng đường (m) và HR max. Đừng xuất phát quá nhanh: 2 phút đầu ~90%, 2 phút cuối dồn hết. Sau test: đi bộ 3 phút + chạy rất chậm 10 phút. Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Gửi số (quãng đường 6 phút, HR TB/max) để HLV tính VMA và vùng tim/pace cho các buổi chất lượng.",
+                     "note":  "Chỉ test nếu đêm trước ngủ ≥6h30 và chân không mỏi; không đạt thì đổi chỗ với buổi T5 21/1 (T3 chạy dễ 6 km, T5 test). Cần đồng hồ ghi đúng quãng đường (GPS ổn định)."
+                 },
+                 {
+                     "date":  "2027-01-20",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-21",
+                     "type":  "easy",
+                     "title":  "Chạy dễ 6 km + drill + strides",
+                     "km":  6,
+                     "duration_min":  67,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. True Chạy dễ 6 km (~57 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). True Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-22",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-23",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-24",
+                     "type":  "long",
+                     "title":  "Chạy dài 8 km",
+                     "km":  8,
+                     "duration_min":  87,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dài, sáng sớm (xuất phát trước ~6h30 cho mát). Dễ đều từ đầu đến cuối, HR ≤125–130 (?), nửa sau KHÔNG nhanh hơn nửa đầu (bài học HM 6/12). Mang nước; chạy \u003e60 phút thì uống 150–200 ml mỗi ~20 phút. Chạy 8 km (~77 phút). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-25",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-26",
+                     "type":  "easy",
+                     "title":  "Chạy dễ 6 km",
+                     "km":  6,
+                     "duration_min":  67,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dễ 6 km (~57 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-27",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-28",
+                     "type":  "easy",
+                     "title":  "Chạy dễ 6 km + drill + strides",
+                     "km":  6,
+                     "duration_min":  67,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. True Chạy dễ 6 km (~57 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). True Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-29",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-30",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-01-31",
+                     "type":  "long",
+                     "title":  "Chạy dài 10 km",
+                     "km":  10,
+                     "duration_min":  106,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dài, sáng sớm (xuất phát trước ~6h30 cho mát). Dễ đều từ đầu đến cuối, HR ≤125–130 (?), nửa sau KHÔNG nhanh hơn nửa đầu (bài học HM 6/12). Mang nước; chạy \u003e60 phút thì uống 150–200 ml mỗi ~20 phút. Chạy 10 km (~96 phút). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "note":  "Chạy dài 10 km đầu tiên kể từ HM."
+                 },
+                 {
+                     "date":  "2027-02-01",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-02-02",
+                     "type":  "easy",
+                     "title":  "Chạy dễ 6 km",
+                     "km":  6,
+                     "duration_min":  67,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dễ 6 km (~57 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "note":  "Tuần giảm tải + sát Tết."
+                 },
+                 {
+                     "date":  "2027-02-03",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-02-04",
+                     "type":  "easy",
+                     "title":  "Chạy dễ 5 km + drill",
+                     "km":  5,
+                     "duration_min":  58,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. True Chạy dễ 5 km (~48 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "note":  "Sát Tết (28 tháng Chạp (?)), có thể bận dọn nhà/sắm Tết: bản rút gọn 30 phút vẫn tính là đạt."
+                 },
+                 {
+                     "date":  "2027-02-05",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  "Giao thừa Tết (30 tháng Chạp) (?). Nghỉ."
+                 },
+                 {
+                     "date":  "2027-02-06",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  "Mùng 1 Tết. Bắt đầu nghỉ Tết (Pha báo \"6/2 7/2 xong hết tuần sau\", hiểu là nghỉ 6/2 → hết CN 14/2) (?)."
+                 },
+                 {
+                     "date":  "2027-02-07",
+                     "type":  "optional",
+                     "title":  "Tùy chọn: chạy dễ 5 km (mùng 2 Tết)",
+                     "km":  5,
+                     "duration_min":  58,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dễ 5 km hoặc 30–45 phút theo cảm giác. Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "note":  "Mùng 2 Tết. Thay buổi chạy dài bằng buổi dễ tùy chọn. Đi chúc Tết, ngủ thất thường thì bỏ, không bù."
+                 },
+                 {
+                     "date":  "2027-02-08",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  "Mùng 3 Tết, nghỉ làm (?)."
+                 },
+                 {
+                     "date":  "2027-02-09",
+                     "type":  "easy",
+                     "title":  "Chạy dễ 6 km",
+                     "km":  6,
+                     "duration_min":  67,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dễ 6 km (~57 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "note":  "Mùng 4 Tết, đang nghỉ làm (?): chạy SÁNG 6h–7h thay vì tối nếu dậy được. Về quê/đi xa: chạy cung đường bất kỳ, đổi ngày được nhưng không chạy 2 ngày liền."
+                 },
+                 {
+                     "date":  "2027-02-10",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  "Mùng 5 Tết, nghỉ làm (?)."
+                 },
+                 {
+                     "date":  "2027-02-11",
+                     "type":  "easy",
+                     "title":  "Chạy dễ 6 km + drill + strides",
+                     "km":  6,
+                     "duration_min":  67,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. True Chạy dễ 6 km (~57 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). True Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "note":  "Mùng 6 Tết, đang nghỉ làm (?): ưu tiên chạy sáng."
+                 },
+                 {
+                     "date":  "2027-02-12",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  "Mùng 7 Tết, nghỉ làm (?)."
+                 },
+                 {
+                     "date":  "2027-02-13",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  "Mùng 8 Tết, nghỉ làm (?)."
+                 },
+                 {
+                     "date":  "2027-02-14",
+                     "type":  "long",
+                     "title":  "Chạy dài 10 km",
+                     "km":  10,
+                     "duration_min":  106,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dài, sáng sớm (xuất phát trước ~6h30 cho mát). Dễ đều từ đầu đến cuối, HR ≤125–130 (?), nửa sau KHÔNG nhanh hơn nửa đầu (bài học HM 6/12). Mang nước; chạy \u003e60 phút thì uống 150–200 ml mỗi ~20 phút. Chạy 10 km (~96 phút). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "note":  "Mùng 9 Tết, ngày nghỉ cuối (?). Nếu ăn nhậu Tết nhiều, ngủ ít: rút còn 8 km, không bỏ hẳn."
+                 },
+                 {
+                     "date":  "2027-02-15",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  "Đi làm lại sau Tết (?)."
+                 },
+                 {
+                     "date":  "2027-02-16",
+                     "type":  "quality",
+                     "title":  "Fartlek nhẹ 7 km: 6 × 1 phút khó vừa",
+                     "km":  7,
+                     "duration_min":  68,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. 2 km chạy dễ + drill A/B-skip. Phần chính: 6 × (1 phút khó vừa / 2 phút chạy chậm). \u0027Khó vừa\u0027 = vùng tim/pace tính từ test VMA 19/1; chưa có test thì theo cảm giác RPE 7/10, nói được 2–3 chữ. Còn lại chạy dễ cho đủ 7 km. Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "note":  "Buổi chất lượng đầu tiên. Đau/mỏi bất thường thì chuyển thành chạy dễ."
+                 },
+                 {
+                     "date":  "2027-02-17",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-02-18",
+                     "type":  "easy",
+                     "title":  "Chạy dễ 7 km + drill + strides",
+                     "km":  7,
+                     "duration_min":  76,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. True Chạy dễ 7 km (~66 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). True Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "note":  "Đi làm lại tuần đầu sau Tết (?)."
+                 },
+                 {
+                     "date":  "2027-02-19",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-02-20",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-02-21",
+                     "type":  "long",
+                     "title":  "Chạy dài 10 km",
+                     "km":  10,
+                     "duration_min":  106,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dài, sáng sớm (xuất phát trước ~6h30 cho mát). Dễ đều từ đầu đến cuối, HR ≤125–130 (?), nửa sau KHÔNG nhanh hơn nửa đầu (bài học HM 6/12). Mang nước; chạy \u003e60 phút thì uống 150–200 ml mỗi ~20 phút. Chạy 10 km (~96 phút). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-02-22",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-02-23",
+                     "type":  "quality",
+                     "title":  "Fartlek 7 km: 5 × 2 phút khó vừa",
+                     "km":  7,
+                     "duration_min":  68,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. 2 km chạy dễ + drill. Phần chính: 5 × (2 phút khó vừa / 2 phút chạy chậm), cùng mức gắng sức tuần trước (vùng từ test VMA hoặc RPE 7/10). Còn lại chạy dễ cho đủ 7 km. Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-02-24",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-02-25",
+                     "type":  "easy",
+                     "title":  "Chạy dễ 7 km + drill + strides",
+                     "km":  7,
+                     "duration_min":  76,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. True Chạy dễ 7 km (~66 phút). Chạy DỄ toàn bài: nói được thành câu, HR TB mục tiêu ≤125 (?) (mốc chạy dễ thật của Pha 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Không nhìn pace, nhìn HR và hơi thở. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm của Pha đang thấp ~140). True Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Luật: ngủ \u003c6h đêm trước thì rút còn 30 phút chạy dễ hoặc nghỉ, không bù.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-02-26",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-02-27",
+                     "type":  "rest",
+                     "title":  "Nghỉ chạy",
+                     "km":  0,
+                     "duration_min":  0,
+                     "details":  "Không chạy. Ngày gym/nghỉ theo lịch HLV Gym. Đi bộ nhẹ được.",
+                     "note":  ""
+                 },
+                 {
+                     "date":  "2027-02-28",
+                     "type":  "long",
+                     "title":  "Chạy dài 12 km",
+                     "km":  12,
+                     "duration_min":  125,
+                     "details":  "Khởi động: 5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Chạy dài, sáng sớm (xuất phát trước ~6h30 cho mát). Dễ đều từ đầu đến cuối, HR ≤125–130 (?), nửa sau KHÔNG nhanh hơn nửa đầu (bài học HM 6/12). Mang nước; chạy \u003e60 phút thì uống 150–200 ml mỗi ~20 phút. Chạy 12 km (~115 phút). Kết thúc: 5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                     "note":  "Chạy dài 12 km, dài nhất của giai đoạn. Tuần sau (1/3) là tuần giảm tải."
+                 }
+             ]
+}

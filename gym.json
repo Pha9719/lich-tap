@@ -1,0 +1,261 @@
+{
+  "updated": "2026-12-25",
+  "source": "Physical/Gym: giao-an/giao-an-hien-tai.md (chốt 24/12/2026), giao-an/mau-tuan.md, giao-an/thu-vien-bai-tap.md",
+  "rules": [
+    "Ngày Lower không chạy. Lower không xếp ngày trước chạy dài CN.",
+    "Upper 1 RIR; Lower bài nặng 2–3 RIR, máy cô lập 1–2 RIR.",
+    "Tăng tạ: cả các set vượt đỉnh khoảng rep ở RIR mục tiêu → buổi sau tăng (+2,5 kg thân trên, +5 kg thân dưới, máy lên 1 nấc). Dưới đáy khoảng → giảm. Chững 6 buổi → giảm volume + check form.",
+    "Ngủ <6h đêm trước: Lower giảm ~1/3 set. Mệt/ì: luật 10 phút, tệ thì dùng bản B (rút gọn).",
+    "Bỏ T2 → dời Upper sang T6. Bỏ T4 Lower → dời sang T6 dùng L-D. Không dời Lower sang T7."
+  ],
+  "sessions": {
+    "U1": {
+      "name": "Upper 1",
+      "template": "A",
+      "duration_min": 75,
+      "exercises": [
+        {"code": "flat-wide", "name": "Wide Grip Flat Press", "sets": "2", "reps": "6–10", "rir": "1", "rest": "3'", "load": "50 kg (đang 50 × 9; cả 2 set đạt 10 rep còn 1 RIR → 52,5 kg)", "video": "https://drive.google.com/file/d/1miy_PpR_6uCvLKEY0sXkN2r_7qCe8R9Y/view", "note": "Bài target Nâng"},
+        {"code": "shoulder-neutral", "name": "Shoulder Press tay cầm dọc", "sets": "2", "reps": "6–10", "rir": "1", "rest": "3'", "load": "tìm mức 10 rep", "video": "https://drive.google.com/file/d/1UZvsZHgk_Crv8aXQY0OuWsnLHfJIa3Vq/view", "note": ""},
+        {"code": "pulldown-wide", "name": "Wide Grip Lat Pulldown", "sets": "2", "reps": "6–10", "rir": "1", "rest": "3'", "load": "45 kg (đang 45 × 8; cả 2 set đạt 10 rep còn 1 RIR → lên 1 nấc ~47,5 kg)", "video": "https://drive.google.com/file/d/15YjKCY4-MLBZNyeWy-ddUc6EXz3VQ0Wy/view", "note": "Bài target Kéo 50 kg. Chỉnh: gốc là close grip"},
+        {"code": "row-wide", "name": "Wide Grip Row (+ Kelso Shrug set cuối)", "sets": "2", "reps": "6–10", "rir": "1", "rest": "3'", "load": "tìm mức 10 rep", "video": "https://drive.google.com/file/d/1uHrFKCA8sA77eIAUtgbkrAbKmwl_35qE/view", "note": "Kelso shrug: https://drive.google.com/file/d/1zofZRmQDxBgmCCvg7CK8Hpz5WXFKIm1F/view"},
+        {"code": "lat-raise", "name": "Hip Cable Lateral Raise", "sets": "2", "reps": "6–12", "rir": "1", "rest": "2'", "load": "tìm mức 10 rep", "video": "https://drive.google.com/file/d/17LfDvsQ1ojPRp9bY6zOb8j7dYchNsmOR/view", "note": "Vai giữa"},
+        {"code": "curl-incline", "name": "Biceps Incline Curl", "sets": "2", "reps": "6–12", "rir": "1", "rest": "2'", "load": "tìm mức 10 rep", "video": "https://drive.google.com/file/d/1tHMu6ItaZxdwb5Jyijm8bNhTc6acFe3l/view", "note": ""},
+        {"code": "curl-pronated", "name": "Pronated Curl", "sets": "1", "reps": "6–12", "rir": "1", "rest": "2'", "load": "tìm mức 10 rep", "video": "https://drive.google.com/file/d/1Pt7dBqR6H9cPhbFddyXFCiOIq5BgGg3o/view", "note": ""},
+        {"code": "pushdown", "name": "Straight Bar Pushdown", "sets": "1", "reps": "6–12", "rir": "1", "rest": "2'", "load": "tìm mức 10 rep", "video": "https://drive.google.com/file/d/1nLIV_uh3_3NRHABpxXYeX9o3IERdSZmw/view", "note": ""},
+        {"code": "oh-ext", "name": "Overhead Extension", "sets": "1", "reps": "6–12", "rir": "1", "rest": "2'", "load": "tìm mức 10 rep", "video": "https://drive.google.com/file/d/16lg1ZK4H6Z9bpCynKGNrX1FYs8MEi02L/view", "note": ""}
+      ]
+    },
+    "L": {
+      "name": "Lower",
+      "template": "A",
+      "duration_min": 75,
+      "exercises": [
+        {"code": "hip-thrust", "name": "Hip Thrust", "sets": "1", "reps": "6–10", "rir": "2–3", "rest": "3'", "load": "tìm mức 10 rep ở 2–3 RIR", "video": "https://drive.google.com/file/d/1GcNiLXXe7LfWxdoMpMZhfrBpcecYnEi2/view", "note": ""},
+        {"code": "leg-press", "name": "Leg Press / Smith Squat", "sets": "2", "reps": "6–10", "rir": "2–3", "rest": "3'", "load": "tìm mức 10 rep ở 2–3 RIR", "video": "https://drive.google.com/file/d/1wlCAFc9UFDqbHZEcMpnIrlS1Y0zsZMS7/view", "note": "Smith squat: https://drive.google.com/file/d/1sLFO3T3brka8jBclvg1SDpLn9v5kez-f/view"},
+        {"code": "rdl", "name": "Romanian Deadlift", "sets": "2", "reps": "6–10", "rir": "2–3", "rest": "3'", "load": "tìm mức 10 rep ở 2–3 RIR", "video": "https://drive.google.com/file/d/1CGwuJ_QlIdR2kQcut9IJNpLluZoUVQwa/view", "note": ""},
+        {"code": "bss", "name": "Bulgarian Split Squat", "sets": "1", "reps": "8/chân", "rir": "2–3", "rest": "2'", "load": "tạ đơn nhẹ, tìm mức 8 rep", "video": null, "note": "HLV thêm: sức mạnh 1 chân cho chạy"},
+        {"code": "leg-curl", "name": "Lying Leg Curl", "sets": "2", "reps": "6–10", "rir": "1–2", "rest": "2'", "load": "tìm mức 10 rep", "video": "https://drive.google.com/file/d/1GUxKQWRevxe83xrr62PBb4Mo77jxb4Q1/view", "note": ""},
+        {"code": "leg-ext", "name": "Leg Extension", "sets": "1", "reps": "6–10", "rir": "1–2", "rest": "2'", "load": "tìm mức 10 rep", "video": "https://drive.google.com/file/d/1U1ZC0mxWEUsztQiEH6RFwPVcuIjzUPx1/view", "note": "Gốc 2 set"},
+        {"code": "hip-abd", "name": "Hip Abduction", "sets": "2", "reps": "6–10", "rir": "1–2", "rest": "2'", "load": "tìm mức 10 rep", "video": "https://drive.google.com/file/d/1q9lOpfcTvxlRpZmsE0mPVFtCTfKzSwMJ/view", "note": ""},
+        {"code": "hip-add", "name": "Hip Adduction", "sets": "1", "reps": "6–10", "rir": "1–2", "rest": "2'", "load": "tìm mức 10 rep", "video": "https://drive.google.com/file/d/13nKHlX-2zPACnEzaLfwKL84DO-GWLTH3/view", "note": "Gốc 2 set"},
+        {"code": "calf-straight", "name": "Calf Raise Smith (chân thẳng)", "sets": "2", "reps": "6–10", "rir": "1–2", "rest": "2'", "load": "tìm mức 10 rep", "video": "https://drive.google.com/file/d/1r4odtI7LMoYdrq9XO5cDpXXj58PU5MMz/view", "note": "Chuyển từ Upper 1 gốc"},
+        {"code": "calf-bent", "name": "Calf raise gối gập / ngồi", "sets": "1", "reps": "12–15", "rir": "1–2", "rest": "1'30", "load": "tìm mức 15 rep", "video": null, "note": "HLV thêm: soleus"}
+      ],
+      "extra_if_no_U2": "Nếu bỏ T7 nhiều tuần liền và còn dưới 75 phút: thêm 1 × 6–10 Wide Grip Lat Pulldown + 1 × 6–10 Incline Press, 1 RIR"
+    },
+    "U2": {
+      "name": "Upper 2 + core",
+      "template": "A",
+      "duration_min": 70,
+      "exercises": [
+        {"code": "flat-wide", "name": "Wide Grip Flat Press", "sets": "2", "reps": "6–10", "rir": "1", "rest": "3'", "load": "theo T2 cùng tuần", "video": "https://drive.google.com/file/d/1miy_PpR_6uCvLKEY0sXkN2r_7qCe8R9Y/view", "note": ""},
+        {"code": "shoulder-neutral", "name": "Shoulder Press tay cầm dọc", "sets": "2", "reps": "6–10", "rir": "1", "rest": "3'", "load": "theo T2", "video": "https://drive.google.com/file/d/1UZvsZHgk_Crv8aXQY0OuWsnLHfJIa3Vq/view", "note": ""},
+        {"code": "pulldown-close", "name": "Close Grip Lat Pulldown / Chin-up", "sets": "2", "reps": "6–10", "rir": "1", "rest": "3'", "load": "tìm mức 10 rep", "video": "https://drive.google.com/file/d/1oti3gJL6ZL0BI3-CrpakrROLxwf2aiQN/view", "note": ""},
+        {"code": "row-wide", "name": "Wide Grip Row (+ Kelso Shrug set cuối)", "sets": "2", "reps": "6–10", "rir": "1", "rest": "3'", "load": "theo T2", "video": "https://drive.google.com/file/d/1uHrFKCA8sA77eIAUtgbkrAbKmwl_35qE/view", "note": "Kelso shrug: https://drive.google.com/file/d/1zofZRmQDxBgmCCvg7CK8Hpz5WXFKIm1F/view"},
+        {"code": "lat-raise", "name": "Hip Cable Lateral Raise", "sets": "2", "reps": "6–12", "rir": "1", "rest": "2'", "load": "theo T2", "video": "https://drive.google.com/file/d/17LfDvsQ1ojPRp9bY6zOb8j7dYchNsmOR/view", "note": ""},
+        {"code": "curl-incline", "name": "Biceps Incline Curl", "sets": "1", "reps": "6–12", "rir": "1", "rest": "2'", "load": "theo T2", "video": "https://drive.google.com/file/d/1tHMu6ItaZxdwb5Jyijm8bNhTc6acFe3l/view", "note": ""},
+        {"code": "curl-pronated", "name": "Pronated Curl", "sets": "1", "reps": "6–12", "rir": "1", "rest": "2'", "load": "theo T2", "video": "https://drive.google.com/file/d/1Pt7dBqR6H9cPhbFddyXFCiOIq5BgGg3o/view", "note": ""},
+        {"code": "pushdown", "name": "Straight Bar Pushdown", "sets": "1", "reps": "6–12", "rir": "1", "rest": "2'", "load": "theo T2", "video": "https://drive.google.com/file/d/1nLIV_uh3_3NRHABpxXYeX9o3IERdSZmw/view", "note": ""},
+        {"code": "oh-ext", "name": "Overhead Extension", "sets": "1", "reps": "6–12", "rir": "1", "rest": "2'", "load": "theo T2", "video": "https://drive.google.com/file/d/16lg1ZK4H6Z9bpCynKGNrX1FYs8MEi02L/view", "note": ""},
+        {"code": "crunch", "name": "Crunch", "sets": "2", "reps": "10", "rir": "1–2", "rest": "1'30", "load": "tìm mức 10 rep", "video": "https://drive.google.com/file/d/1Sw85O91IKZLfvBEPmWVVcv31_PDgprSt/view", "note": ""},
+        {"code": "side-plank", "name": "Side plank hoặc Dead bug", "sets": "2", "reps": "30–45 s/bên hoặc 8–10/bên", "rir": "kiểm soát", "rest": "1'", "load": "thân người", "video": null, "note": "HLV thêm: core cho chạy"}
+      ]
+    },
+    "U1-C": {
+      "name": "Upper 1 (giảm tải)",
+      "template": "C",
+      "duration_min": 50,
+      "note": "Giữ mức tạ tuần trước, không thử tạ mới",
+      "exercises": [
+        {"code": "flat-wide", "name": "Wide Grip Flat Press", "sets": "2", "reps": "6–10", "rir": "1", "rest": "3'", "load": "giữ tạ tuần trước", "video": "https://drive.google.com/file/d/1miy_PpR_6uCvLKEY0sXkN2r_7qCe8R9Y/view", "note": ""},
+        {"code": "shoulder-neutral", "name": "Shoulder Press tay cầm dọc", "sets": "1", "reps": "6–10", "rir": "1", "rest": "3'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1UZvsZHgk_Crv8aXQY0OuWsnLHfJIa3Vq/view", "note": ""},
+        {"code": "pulldown-wide", "name": "Wide Grip Lat Pulldown", "sets": "2", "reps": "6–10", "rir": "1", "rest": "3'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/15YjKCY4-MLBZNyeWy-ddUc6EXz3VQ0Wy/view", "note": ""},
+        {"code": "row-wide", "name": "Wide Grip Row", "sets": "1", "reps": "6–10", "rir": "1", "rest": "3'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1uHrFKCA8sA77eIAUtgbkrAbKmwl_35qE/view", "note": ""},
+        {"code": "lat-raise", "name": "Hip Cable Lateral Raise", "sets": "1", "reps": "6–12", "rir": "1", "rest": "2'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/17LfDvsQ1ojPRp9bY6zOb8j7dYchNsmOR/view", "note": ""},
+        {"code": "curl-incline", "name": "Biceps Incline Curl", "sets": "1", "reps": "6–12", "rir": "1", "rest": "2'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1tHMu6ItaZxdwb5Jyijm8bNhTc6acFe3l/view", "note": ""},
+        {"code": "pushdown", "name": "Straight Bar Pushdown", "sets": "1", "reps": "6–12", "rir": "1", "rest": "2'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1nLIV_uh3_3NRHABpxXYeX9o3IERdSZmw/view", "note": ""}
+      ]
+    },
+    "L-C": {
+      "name": "Lower (giảm tải)",
+      "template": "C",
+      "duration_min": 50,
+      "note": "Giữ mức tạ tuần trước, không thử tạ mới",
+      "exercises": [
+        {"code": "hip-thrust", "name": "Hip Thrust", "sets": "1", "reps": "6–10", "rir": "2–3", "rest": "3'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1GcNiLXXe7LfWxdoMpMZhfrBpcecYnEi2/view", "note": ""},
+        {"code": "leg-press", "name": "Leg Press / Smith Squat", "sets": "1", "reps": "6–10", "rir": "2–3", "rest": "3'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1wlCAFc9UFDqbHZEcMpnIrlS1Y0zsZMS7/view", "note": ""},
+        {"code": "rdl", "name": "Romanian Deadlift", "sets": "1", "reps": "6–10", "rir": "2–3", "rest": "3'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1CGwuJ_QlIdR2kQcut9IJNpLluZoUVQwa/view", "note": ""},
+        {"code": "bss", "name": "Bulgarian Split Squat", "sets": "1", "reps": "8/chân", "rir": "2–3", "rest": "2'", "load": "giữ tạ", "video": null, "note": ""},
+        {"code": "leg-curl", "name": "Lying Leg Curl", "sets": "1", "reps": "6–10", "rir": "1–2", "rest": "2'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1GUxKQWRevxe83xrr62PBb4Mo77jxb4Q1/view", "note": ""},
+        {"code": "hip-abd", "name": "Hip Abduction", "sets": "1", "reps": "6–10", "rir": "1–2", "rest": "2'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1q9lOpfcTvxlRpZmsE0mPVFtCTfKzSwMJ/view", "note": ""},
+        {"code": "calf-straight", "name": "Calf Raise Smith (chân thẳng)", "sets": "1", "reps": "6–10", "rir": "1–2", "rest": "2'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1r4odtI7LMoYdrq9XO5cDpXXj58PU5MMz/view", "note": ""},
+        {"code": "calf-bent", "name": "Calf raise gối gập / ngồi", "sets": "1", "reps": "12–15", "rir": "1–2", "rest": "1'30", "load": "giữ tạ", "video": null, "note": ""}
+      ]
+    },
+    "U2-C": {
+      "name": "Upper 2 + core (giảm tải)",
+      "template": "C",
+      "duration_min": 50,
+      "note": "Giữ mức tạ tuần trước",
+      "exercises": [
+        {"code": "flat-wide", "name": "Wide Grip Flat Press", "sets": "1", "reps": "6–10", "rir": "1", "rest": "3'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1miy_PpR_6uCvLKEY0sXkN2r_7qCe8R9Y/view", "note": ""},
+        {"code": "shoulder-neutral", "name": "Shoulder Press tay cầm dọc", "sets": "1", "reps": "6–10", "rir": "1", "rest": "3'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1UZvsZHgk_Crv8aXQY0OuWsnLHfJIa3Vq/view", "note": ""},
+        {"code": "pulldown-close", "name": "Close Grip Lat Pulldown / Chin-up", "sets": "2", "reps": "6–10", "rir": "1", "rest": "3'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1oti3gJL6ZL0BI3-CrpakrROLxwf2aiQN/view", "note": ""},
+        {"code": "row-wide", "name": "Wide Grip Row", "sets": "1", "reps": "6–10", "rir": "1", "rest": "3'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1uHrFKCA8sA77eIAUtgbkrAbKmwl_35qE/view", "note": ""},
+        {"code": "lat-raise", "name": "Hip Cable Lateral Raise", "sets": "1", "reps": "6–12", "rir": "1", "rest": "2'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/17LfDvsQ1ojPRp9bY6zOb8j7dYchNsmOR/view", "note": ""},
+        {"code": "curl-incline", "name": "Biceps Incline Curl", "sets": "1", "reps": "6–12", "rir": "1", "rest": "2'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1tHMu6ItaZxdwb5Jyijm8bNhTc6acFe3l/view", "note": ""},
+        {"code": "pushdown", "name": "Straight Bar Pushdown", "sets": "1", "reps": "6–12", "rir": "1", "rest": "2'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1nLIV_uh3_3NRHABpxXYeX9o3IERdSZmw/view", "note": ""},
+        {"code": "crunch", "name": "Crunch", "sets": "1", "reps": "10", "rir": "1–2", "rest": "1'30", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1Sw85O91IKZLfvBEPmWVVcv31_PDgprSt/view", "note": ""},
+        {"code": "side-plank", "name": "Side plank hoặc Dead bug", "sets": "1", "reps": "30–45 s/bên hoặc 8–10/bên", "rir": "kiểm soát", "rest": "1'", "load": "thân người", "video": null, "note": ""}
+      ]
+    },
+    "U1-B": {
+      "name": "Upper 1 rút gọn (tuần bận / mệt)",
+      "template": "B",
+      "duration_min": 40,
+      "note": "Dùng thay U1 khi bận/thiếu năng lượng; giữ mức tạ, chỉ giảm set",
+      "exercises": [
+        {"code": "flat-wide", "name": "Wide Grip Flat Press", "sets": "2", "reps": "6–10", "rir": "1", "rest": "3'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1miy_PpR_6uCvLKEY0sXkN2r_7qCe8R9Y/view", "note": ""},
+        {"code": "pulldown-wide", "name": "Wide Grip Lat Pulldown", "sets": "2", "reps": "6–10", "rir": "1", "rest": "3'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/15YjKCY4-MLBZNyeWy-ddUc6EXz3VQ0Wy/view", "note": ""},
+        {"code": "row-wide", "name": "Wide Grip Row", "sets": "1", "reps": "6–10", "rir": "1", "rest": "3'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1uHrFKCA8sA77eIAUtgbkrAbKmwl_35qE/view", "note": ""},
+        {"code": "shoulder-neutral", "name": "Shoulder Press tay cầm dọc", "sets": "1", "reps": "6–10", "rir": "1", "rest": "3'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1UZvsZHgk_Crv8aXQY0OuWsnLHfJIa3Vq/view", "note": ""},
+        {"code": "lat-raise", "name": "Hip Cable Lateral Raise", "sets": "1", "reps": "6–12", "rir": "1", "rest": "2'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/17LfDvsQ1ojPRp9bY6zOb8j7dYchNsmOR/view", "note": ""}
+      ]
+    },
+    "L-B": {
+      "name": "Lower rút gọn (tuần bận / mệt)",
+      "template": "B",
+      "duration_min": 45,
+      "note": "Ngủ <6h đêm trước: chỉ làm 2 bài đầu, mỗi bài 1 set, hoặc nghỉ",
+      "exercises": [
+        {"code": "leg-press", "name": "Leg Press / Smith Squat", "sets": "2", "reps": "6–10", "rir": "2–3", "rest": "3'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1wlCAFc9UFDqbHZEcMpnIrlS1Y0zsZMS7/view", "note": ""},
+        {"code": "rdl", "name": "Romanian Deadlift", "sets": "2", "reps": "6–10", "rir": "2–3", "rest": "3'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1CGwuJ_QlIdR2kQcut9IJNpLluZoUVQwa/view", "note": ""},
+        {"code": "bss", "name": "Bulgarian Split Squat", "sets": "1", "reps": "8/chân", "rir": "2–3", "rest": "2'", "load": "giữ tạ", "video": null, "note": ""},
+        {"code": "calf-straight", "name": "Calf Raise Smith (chân thẳng)", "sets": "1", "reps": "6–10", "rir": "1–2", "rest": "2'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1r4odtI7LMoYdrq9XO5cDpXXj58PU5MMz/view", "note": ""},
+        {"code": "calf-bent", "name": "Calf raise gối gập / ngồi", "sets": "1", "reps": "12–15", "rir": "1–2", "rest": "1'30", "load": "giữ tạ", "video": null, "note": ""}
+      ],
+      "extra_if_energy": "Còn sức: 1 set Wide Grip Lat Pulldown + 1 set Incline Press (dự phòng thân trên)"
+    },
+    "L-D": {
+      "name": "Lower nhẹ (tuần chạy nặng / dời buổi sang T6)",
+      "template": "D",
+      "duration_min": 35,
+      "note": "Race trong 7 ngày tới: bỏ hẳn, chỉ core + Hip Abduction nhẹ",
+      "exercises": [
+        {"code": "leg-press", "name": "Leg Press", "sets": "1", "reps": "6–10", "rir": "3", "rest": "3'", "load": "giữ hoặc giảm tạ", "video": "https://drive.google.com/file/d/1wlCAFc9UFDqbHZEcMpnIrlS1Y0zsZMS7/view", "note": ""},
+        {"code": "rdl", "name": "Romanian Deadlift", "sets": "1", "reps": "6–10", "rir": "3", "rest": "3'", "load": "giữ hoặc giảm tạ", "video": "https://drive.google.com/file/d/1CGwuJ_QlIdR2kQcut9IJNpLluZoUVQwa/view", "note": ""},
+        {"code": "leg-curl", "name": "Lying Leg Curl", "sets": "1", "reps": "6–10", "rir": "3", "rest": "2'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1GUxKQWRevxe83xrr62PBb4Mo77jxb4Q1/view", "note": ""},
+        {"code": "calf-straight", "name": "Calf Raise Smith (chân thẳng)", "sets": "1", "reps": "6–10", "rir": "3", "rest": "2'", "load": "giữ tạ", "video": "https://drive.google.com/file/d/1r4odtI7LMoYdrq9XO5cDpXXj58PU5MMz/view", "note": ""},
+        {"code": "calf-bent", "name": "Calf raise gối gập / ngồi", "sets": "1", "reps": "12–15", "rir": "3", "rest": "1'30", "load": "giữ tạ", "video": null, "note": ""}
+      ]
+    },
+    "HA": {
+      "name": "Tại nhà A (thân trên)",
+      "template": "E",
+      "duration_min": 35,
+      "note": "Không có phòng gym. Cần thân người + tạ đơn/balo/dây kháng lực. Chưa có video trong giáo án",
+      "exercises": [
+        {"code": "home-pushup", "name": "Hít đất", "sets": "3", "reps": "tới khi còn 2 rep", "rir": "2", "rest": "2'", "load": "thân người", "video": null, "note": ""},
+        {"code": "home-pike", "name": "Pike push-up", "sets": "2", "reps": "6–10", "rir": "1–2", "rest": "2'", "load": "thân người", "video": null, "note": ""},
+        {"code": "home-row", "name": "Chèo tạ đơn/balo 1 tay", "sets": "3", "reps": "10–12/tay", "rir": "1–2", "rest": "1'30", "load": "tạ đơn hoặc balo", "video": null, "note": ""},
+        {"code": "home-band-pull", "name": "Kéo dây kháng lực / chèo khăn trên cửa", "sets": "2", "reps": "12–15", "rir": "1–2", "rest": "1'30", "load": "dây", "video": null, "note": ""},
+        {"code": "home-curl", "name": "Curl tạ đơn/balo", "sets": "2", "reps": "12", "rir": "1", "rest": "1'30", "load": "tạ đơn hoặc balo", "video": null, "note": ""},
+        {"code": "home-dips", "name": "Chống tay sau trên ghế (bench dips)", "sets": "2", "reps": "10–15", "rir": "1–2", "rest": "1'30", "load": "thân người", "video": null, "note": ""}
+      ]
+    },
+    "HB": {
+      "name": "Tại nhà B (thân dưới + core)",
+      "template": "E",
+      "duration_min": 35,
+      "note": "Theo luật Lower: không làm ngày có chạy hoặc trước chạy dài. Chưa có video trong giáo án",
+      "exercises": [
+        {"code": "bss", "name": "Bulgarian Split Squat", "sets": "3", "reps": "10–12/chân", "rir": "2–3", "rest": "1'30", "load": "thân người / tạ đơn / balo", "video": null, "note": ""},
+        {"code": "home-sl-rdl", "name": "RDL 1 chân", "sets": "3", "reps": "10/chân", "rir": "2–3", "rest": "1'30", "load": "tạ đơn / balo", "video": null, "note": ""},
+        {"code": "home-sl-bridge", "name": "Glute bridge 1 chân", "sets": "2", "reps": "12/chân", "rir": "2", "rest": "1'", "load": "thân người", "video": null, "note": ""},
+        {"code": "home-calf", "name": "Calf raise 1 chân trên bậc (chân thẳng + gối gập)", "sets": "3 + 2", "reps": "15/chân", "rir": "1–2", "rest": "1'", "load": "thân người", "video": null, "note": ""},
+        {"code": "side-plank", "name": "Side plank", "sets": "2", "reps": "30–45 s/bên", "rir": "kiểm soát", "rest": "1'", "load": "thân người", "video": null, "note": ""},
+        {"code": "dead-bug", "name": "Dead bug", "sets": "2", "reps": "10/bên", "rir": "kiểm soát", "rest": "1'", "load": "thân người", "video": null, "note": ""}
+      ]
+    }
+  },
+  "weeks": [
+    {"week_start": "2026-12-21", "template": "A", "reason": "Tuần đang chạy; chỉ còn T7 26/12 tùy chọn. Không có chạy (Pha dời chạy sang đầu 1/2027)"},
+    {"week_start": "2026-12-28", "template": "A", "reason": "Tuần đầu chạy giáo án mới, xác lập mức tạ"},
+    {"week_start": "2027-01-04", "template": "A", "reason": "Đổi C → A (25/12): lịch chạy mới bỏ giảm tải tuần này (chạy lại từ đầu 1/2027, toàn chạy dễ); gym mới tập tuần thứ 2, chưa cần giảm tải"},
+    {"week_start": "2027-01-11", "template": "A", "reason": ""},
+    {"week_start": "2027-01-18", "template": "A", "reason": ""},
+    {"week_start": "2027-01-25", "template": "A", "reason": "Xét mẫu F: đủ 2 buổi/tuần 4 tuần liền (28/12–24/1) thì T7 thành cố định từ tuần này"},
+    {"week_start": "2027-02-01", "template": "C", "reason": "Tuần giảm tải chạy (25 km, Tết); nghỉ Tết bắt đầu T7 6/2 (mùng 1)"},
+    {"week_start": "2027-02-08", "template": "E", "reason": "Nghỉ Tết tới hết CN 14/2 (?). Nếu có phòng gym thì dùng mẫu C (U1-C / L-C / U2-C)"},
+    {"week_start": "2027-02-15", "template": "A", "reason": "Đi làm lại; tuần đầu sau Tết giữ tạ cũ, chưa tăng"},
+    {"week_start": "2027-02-22", "template": "A", "reason": "A, hoặc F nếu đã đủ điều kiện"}
+  ],
+  "days": [
+    {"date": "2026-12-25", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T6"},
+    {"date": "2026-12-26", "session": "U2", "optional": true, "title": "Upper 2 + core (tùy chọn)", "note": "Mức tạ: flat press 50 kg, tìm mức 10 rep các bài khác"},
+    {"date": "2026-12-27", "session": null, "optional": false, "title": "Nghỉ gym", "note": "CN chạy dài"},
+    {"date": "2026-12-28", "session": "U1", "optional": false, "title": "Upper 1", "note": "Bắt đầu giáo án mới: flat press 50 kg, wide pulldown 45 kg"},
+    {"date": "2026-12-29", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T3 chạy"},
+    {"date": "2026-12-30", "session": "L", "optional": false, "title": "Lower", "note": "Không chạy. Tìm mức tạ 2–3 RIR"},
+    {"date": "2026-12-31", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T5 chạy"},
+    {"date": "2027-01-01", "session": null, "optional": false, "title": "Nghỉ gym", "note": "Tết dương lịch"},
+    {"date": "2027-01-02", "session": "U2", "optional": true, "title": "Upper 2 + core (tùy chọn)", "note": ""},
+    {"date": "2027-01-03", "session": null, "optional": false, "title": "Nghỉ gym", "note": "CN chạy dài"},
+    {"date": "2027-01-04", "session": "U1", "optional": false, "title": "Upper 1", "note": ""},
+    {"date": "2027-01-05", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T3 chạy"},
+    {"date": "2027-01-06", "session": "L", "optional": false, "title": "Lower", "note": "Không chạy. Mai chạy dễ 5 km: giữ 2–3 RIR"},
+    {"date": "2027-01-07", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T5 chạy"},
+    {"date": "2027-01-08", "session": null, "optional": false, "title": "Nghỉ gym", "note": ""},
+    {"date": "2027-01-09", "session": "U2", "optional": true, "title": "Upper 2 + core (tùy chọn)", "note": ""},
+    {"date": "2027-01-10", "session": null, "optional": false, "title": "Nghỉ gym", "note": "CN chạy dài"},
+    {"date": "2027-01-11", "session": "U1", "optional": false, "title": "Upper 1", "note": ""},
+    {"date": "2027-01-12", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T3 chạy"},
+    {"date": "2027-01-13", "session": "L", "optional": false, "title": "Lower", "note": "Không chạy"},
+    {"date": "2027-01-14", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T5 chạy"},
+    {"date": "2027-01-15", "session": null, "optional": false, "title": "Nghỉ gym", "note": ""},
+    {"date": "2027-01-16", "session": "U2", "optional": true, "title": "Upper 2 + core (tùy chọn)", "note": ""},
+    {"date": "2027-01-17", "session": null, "optional": false, "title": "Nghỉ gym", "note": "CN chạy dài"},
+    {"date": "2027-01-18", "session": "U1", "optional": false, "title": "Upper 1", "note": ""},
+    {"date": "2027-01-19", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T3 chạy"},
+    {"date": "2027-01-20", "session": "L", "optional": false, "title": "Lower", "note": "Không chạy"},
+    {"date": "2027-01-21", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T5 chạy"},
+    {"date": "2027-01-22", "session": null, "optional": false, "title": "Nghỉ gym", "note": ""},
+    {"date": "2027-01-23", "session": "U2", "optional": true, "title": "Upper 2 + core (tùy chọn)", "note": ""},
+    {"date": "2027-01-24", "session": null, "optional": false, "title": "Nghỉ gym", "note": "CN chạy dài. Hết 4 tuần xét mẫu F"},
+    {"date": "2027-01-25", "session": "U1", "optional": false, "title": "Upper 1", "note": ""},
+    {"date": "2027-01-26", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T3 chạy"},
+    {"date": "2027-01-27", "session": "L", "optional": false, "title": "Lower", "note": "Không chạy"},
+    {"date": "2027-01-28", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T5 chạy"},
+    {"date": "2027-01-29", "session": null, "optional": false, "title": "Nghỉ gym", "note": ""},
+    {"date": "2027-01-30", "session": "U2", "optional": true, "title": "Upper 2 + core (tùy chọn; cố định nếu đạt mẫu F)", "note": ""},
+    {"date": "2027-01-31", "session": null, "optional": false, "title": "Nghỉ gym", "note": "CN chạy dài"},
+    {"date": "2027-02-01", "session": "U1-C", "optional": false, "title": "Upper 1 (giảm tải)", "note": "Tuần giảm tải chạy (Tết)"},
+    {"date": "2027-02-02", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T3 chạy"},
+    {"date": "2027-02-03", "session": "L-C", "optional": false, "title": "Lower (giảm tải)", "note": "Không chạy"},
+    {"date": "2027-02-04", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T5 chạy"},
+    {"date": "2027-02-05", "session": null, "optional": false, "title": "Nghỉ gym", "note": "30 Tết"},
+    {"date": "2027-02-06", "session": null, "optional": false, "title": "Nghỉ gym — Mùng 1 Tết", "note": "Bắt đầu nghỉ Tết (tới hết 14/2, ?)"},
+    {"date": "2027-02-07", "session": null, "optional": false, "title": "Nghỉ gym — Mùng 2 Tết", "note": "CN: theo lịch chạy"},
+    {"date": "2027-02-08", "session": "HA", "optional": false, "title": "Tại nhà A (thân trên)", "note": "Mùng 3 Tết. Có phòng gym thì làm U1-C"},
+    {"date": "2027-02-09", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T3 chạy"},
+    {"date": "2027-02-10", "session": "HB", "optional": false, "title": "Tại nhà B (thân dưới + core)", "note": "Không chạy. Có phòng gym thì làm L-C"},
+    {"date": "2027-02-11", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T5 chạy"},
+    {"date": "2027-02-12", "session": null, "optional": false, "title": "Nghỉ gym", "note": ""},
+    {"date": "2027-02-13", "session": "HA", "optional": true, "title": "Tại nhà A (tùy chọn)", "note": "Có phòng gym thì làm U2-C. Ăn Tết, ngủ thất thường: được bỏ, không tính trượt"},
+    {"date": "2027-02-14", "session": null, "optional": false, "title": "Nghỉ gym", "note": "CN chạy dài. Hết nghỉ Tết (?)"},
+    {"date": "2027-02-15", "session": "U1", "optional": false, "title": "Upper 1", "note": "Đi làm lại. Giữ tạ trước Tết, chưa tăng"},
+    {"date": "2027-02-16", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T3 chạy"},
+    {"date": "2027-02-17", "session": "L", "optional": false, "title": "Lower", "note": "Không chạy. Giữ tạ trước Tết"},
+    {"date": "2027-02-18", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T5 chạy"},
+    {"date": "2027-02-19", "session": null, "optional": false, "title": "Nghỉ gym", "note": ""},
+    {"date": "2027-02-20", "session": "U2", "optional": true, "title": "Upper 2 + core (tùy chọn)", "note": ""},
+    {"date": "2027-02-21", "session": null, "optional": false, "title": "Nghỉ gym", "note": "CN chạy dài"},
+    {"date": "2027-02-22", "session": "U1", "optional": false, "title": "Upper 1", "note": ""},
+    {"date": "2027-02-23", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T3 chạy"},
+    {"date": "2027-02-24", "session": "L", "optional": false, "title": "Lower", "note": "Không chạy"},
+    {"date": "2027-02-25", "session": null, "optional": false, "title": "Nghỉ gym", "note": "T5 chạy"},
+    {"date": "2027-02-26", "session": null, "optional": false, "title": "Nghỉ gym", "note": ""},
+    {"date": "2027-02-27", "session": "U2", "optional": true, "title": "Upper 2 + core (tùy chọn)", "note": ""},
+    {"date": "2027-02-28", "session": null, "optional": false, "title": "Nghỉ gym", "note": "CN chạy dài"}
+  ]
+}
