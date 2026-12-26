@@ -1,6 +1,7 @@
 {
   "updated": "2026-12-26",
-  "note": "Số kcal/đạm món quán là ước tính thô (?), mỗi quán một khác. Whey theo nhãn (1 muỗng ~30 g = 21 g đạm / 121 kcal). Đây là điểm xuất phát, chỉnh theo cân trung bình 2 tuần.",
+  "note": "Số kcal/đạm món quán là ước tính thô (?), mỗi quán một khác. Whey theo nhãn (1 muỗng ~30 g = 21 g đạm / 121 kcal). Đây là điểm xuất phát, chỉnh theo cân trung bình 2 tuần. off_days = các ngày thường nghỉ Tết 2027 (?), coi như cuối tuần.",
+  "off_days": ["2027-02-08", "2027-02-09", "2027-02-10", "2027-02-11", "2027-02-12"],
   "targets": {
     "train": { "kcal": 2500, "protein": 130 },
     "long": { "kcal": 2800, "protein": 130 },
@@ -10,13 +11,13 @@
     "comtam_suon_opla": { "name": "Cơm tấm sườn + ốp la", "kcal": 750, "protein": 38, "tip": "Xin bớt mỡ hành, nước mắm vừa", "where": "quán/Grab" },
     "comtam_suon_opla_cha": { "name": "Cơm tấm sườn + ốp la + chả", "kcal": 880, "protein": 45, "tip": "Bớt mỡ hành; đủ đạm cho cả bữa", "where": "quán/Grab" },
     "bunbo_them_thit": { "name": "Bún bò tái nạm gân (thêm thịt)", "kcal": 620, "protein": 35, "tip": "Gọi tô thêm thịt, ăn kèm nhiều rau sống", "where": "quán/Grab" },
-    "tiet_trung": { "name": "Chén tiết trứng", "kcal": 150, "protein": 12, "tip": "Thêm đạm rẻ cho tô bún bò", "where": "quán/Grab" },
+    "tiet_trung": { "name": "Chén tiết trứng", "kcal": 150, "protein": 12, "tip": "Thêm đạm rẻ cho tô bún bò; chỉ có khi ra quán", "where": "quán (Grab không có)", "only_slots": ["Tối sau tập", "Tối", "Trưa", "Sau chạy"] },
     "bun_thit_nuong": { "name": "Bún thịt nướng", "kcal": 600, "protein": 27, "tip": "Ăn nhiều rau, dưa leo", "where": "quán/Grab" },
     "bun_thit_nuong_nem": { "name": "Bún thịt nướng + nem/chả", "kcal": 750, "protein": 33, "tip": "Có nem chả thì đủ đạm hơn bún thường", "where": "quán/Grab" },
     "banhmi_thit": { "name": "Bánh mì thịt", "kcal": 450, "protein": 18, "tip": "Hơi ít đạm, nên thêm trứng", "where": "quán" },
     "trung_them": { "name": "Thêm 1 trứng ốp la", "kcal": 90, "protein": 6, "tip": "Món nào cũng thêm được", "where": "quán" },
     "xoi_man": { "name": "Xôi mặn (phần vừa)", "kcal": 550, "protein": 18, "tip": "Nhiều tinh bột, ít đạm: đi kèm trứng hoặc whey", "where": "quán" },
-    "bittet": { "name": "Bít tết + ốp la (kèm bánh mì)", "kcal": 850, "protein": 48, "tip": "Rất tốt cho tăng cơ", "where": "quán" },
+    "bittet": { "name": "Bít tết + ốp la (kèm bánh mì)", "kcal": 850, "protein": 48, "tip": "Rất tốt cho tăng cơ; để cuối tuần khi rảnh", "where": "quán", "weekend_only": true },
     "com_ga_xoi_mo": { "name": "Cơm gà xối mỡ", "kcal": 950, "protein": 38, "tip": "Nhiều dầu: tối đa 2 lần/tuần", "where": "quán/Grab", "limit_per_week": 2 },
     "heo_chien_xu": { "name": "Cơm heo chiên xù", "kcal": 950, "protein": 32, "tip": "Nhiều dầu: tối đa 2 lần/tuần", "where": "quán/Grab", "limit_per_week": 2 },
     "sua_khong_duong": { "name": "Sữa tươi không đường (hộp 180 ml)", "kcal": 110, "protein": 6, "tip": "Chọn loại này hằng ngày", "where": "mang theo" },
@@ -44,9 +45,11 @@
         ] },
         { "slot": "Trưa (Grab)", "options": [
           ["comtam_suon_opla"],
-          ["bunbo_them_thit", "tiet_trung"],
+          ["bun_thit_nuong", "trung_luoc"],
           ["bun_thit_nuong_nem"],
-          ["bunbo_them_thit", "trung_them"]
+          ["bunbo_them_thit", "trung_them"],
+          ["bunbo_them_thit", "tiet_trung"],
+          ["bittet"]
         ] },
         { "slot": "17h trước tập", "options": [
           ["whey", "sua_khong_duong", "chuoi"],
@@ -103,11 +106,13 @@
         ] },
         { "slot": "Trưa (Grab)", "options": [
           ["comtam_suon_opla"],
-          ["bunbo_them_thit", "tiet_trung"],
-          ["bunbo_them_thit", "trung_them"]
+          ["bun_thit_nuong", "trung_luoc"],
+          ["bunbo_them_thit", "trung_them"],
+          ["bunbo_them_thit", "tiet_trung"]
         ] },
         { "slot": "Tối", "options": [
           ["comtam_suon_opla_cha"],
+          ["bunbo_them_thit", "tiet_trung", "sua_chua"],
           ["bittet"],
           ["com_ga_xoi_mo"],
           ["heo_chien_xu"]

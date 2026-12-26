@@ -415,6 +415,19 @@ function mealDayType(s){
   return "rest";
 }
 const dayNum = s => Math.round(parse(s) / 86400000);
+// dish.only_slots: slot names it may appear in; dish.weekend_only: only T7/CN
+// (or off days listed in MEALS.off_days, e.g. Tết)
+const isOffDay = d => { const w = dow(d); return w === 0 || w === 6 || (MEALS.off_days || []).includes(d); };
+// on weekends / off days Pha eats out freely, so only_slots stops applying
+function dishAllowed(x, slot, d){
+  if (!x) return true;
+  const off = isOffDay(d);
+  if (x.weekend_only && !off) return false;
+  if (x.only_slots && !off && !x.only_slots.includes(slot)) return false;
+  return true;
+}
+// "(Grab)" lunch is only at the office: drop it from slot names on off days
+const slotLabel = (slot, d) => isOffDay(d) ? slot.replace(/\s*\(Grab\)/i, "") : slot;
 // pick one option per slot for every day Mon..s, so limit_per_week and lunch≠dinner hold
 function mealPlanFor(s){
   if (!MEALS) return null;
@@ -434,11 +447,11 @@ function mealPlanFor(s){
         const o = opts[(dayNum(d) + i*2 + k) % opts.length];
         const overLimit = o.some(id => D[id] && D[id].limit_per_week && (used[id]||0) >= D[id].limit_per_week);
         const repeat = o.some(id => isMain(id) && mains.has(id));
-        if (!overLimit && !repeat) { choice = o; break; }
+        if (!overLimit && !repeat && o.every(id => dishAllowed(D[id], sl.slot, d))) { choice = o; break; }
       }
       choice.filter(isMain).forEach(id => mains.add(id));
       choice.forEach(id => used[id] = (used[id]||0) + 1);
-      picked.push({slot: sl.slot, ids: choice});
+      picked.push({slot: slotLabel(sl.slot, d), ids: choice});
     });
     plan = {type, label: T.label, slots: picked};
   }
