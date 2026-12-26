@@ -60,8 +60,12 @@
   .pill.gym{background:var(--gym-bg);color:var(--gym)}
   .pill.special{background:var(--special-bg);color:var(--special)}
   .block{border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:12px 0}
-  .block.run{border-color:var(--run)} .block.gym{border-color:var(--gym)}
+  .block.run{border-color:var(--run)} .block.gym{border-color:var(--gym)} .block.meal{border-color:#3d9a5b}
   .block h3{margin:0 0 2px;font-size:16px}
+  .mealrow{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .mealrow .ms{font-weight:600}
+  .mealrow.tot{border-bottom:0}
+  @media (max-width:600px){ .mealrow{grid-template-columns:78px 1fr} }
   .meta{color:var(--muted);font-size:13px}
   .note{background:var(--special-bg);color:var(--ink);border-radius:8px;padding:8px 10px;font-size:13px;margin-top:8px}
   table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px}
@@ -221,6 +225,7 @@ function renderDay(){
     h += `<div class="block"><h3>😴 Nghỉ</h3><div class="meta">Không có buổi chạy hay gym.</div></div>`;
   }
   for (const n of dayNotes(sel)) h += `<div class="note">${esc(n)}</div>`;
+  h += mealBlock(sel);
   el.innerHTML = h;
 }
 
@@ -401,6 +406,68 @@ function renderRunOverview(){
   return h;
 }
 
+// ---- "Ăn gì hôm nay": rotate dishes from an-uong.json by day type ----
+let MEALS = null;
+function mealDayType(s){
+  const r = runDays[s], g = gymDays[s];
+  if (r && r.type === "long") return "long";
+  if ((r && r.type && r.type !== "rest" && r.type !== "optional") || (g && g.session && !g.optional)) return "train";
+  return "rest";
+}
+const dayNum = s => Math.round(parse(s) / 86400000);
+// pick one option per slot for every day Mon..s, so limit_per_week and lunch≠dinner hold
+function mealPlanFor(s){
+  if (!MEALS) return null;
+  const D = MEALS.dishes || {};
+  const used = {};
+  let plan = null;
+  for (let d = mondayOf(s); d <= s; d = addDays(d,1)){
+    const type = mealDayType(d), T = (MEALS.day_types || {})[type];
+    if (!T) { plan = null; continue; }
+    // main dishes (≥400 kcal) already eaten today: lunch and dinner must not repeat one
+    const picked = [], mains = new Set();
+    const isMain = id => (+(D[id] || {}).kcal || 0) >= 400;
+    T.slots.forEach((sl, i) => {
+      const opts = sl.options || [];
+      let choice = opts[0] || [];
+      for (let k = 0; k < opts.length; k++){
+        const o = opts[(dayNum(d) + i*2 + k) % opts.length];
+        const overLimit = o.some(id => D[id] && D[id].limit_per_week && (used[id]||0) >= D[id].limit_per_week);
+        const repeat = o.some(id => isMain(id) && mains.has(id));
+        if (!overLimit && !repeat) { choice = o; break; }
+      }
+      choice.filter(isMain).forEach(id => mains.add(id));
+      choice.forEach(id => used[id] = (used[id]||0) + 1);
+      picked.push({slot: sl.slot, ids: choice});
+    });
+    plan = {type, label: T.label, slots: picked};
+  }
+  return plan;
+}
+function mealBlock(s){
+  const P = mealPlanFor(s);
+  if (!P) return "";
+  const D = MEALS.dishes || {};
+  let tk = 0, tp = 0;
+  let h = `<div class="block meal"><h3>🍽️ Ăn gì hôm nay <span class="meta">· ${esc(P.label)}</span></h3>`;
+  for (const sl of P.slots){
+    let k = 0, p = 0;
+    const count = {};
+    sl.ids.forEach(id => { count[id] = (count[id]||0) + 1; const x = D[id] || {}; k += +x.kcal||0; p += +x.protein||0; });
+    const names = Object.entries(count).map(([id, n]) => {
+      const x = D[id] || {name:id};
+      return `<span${x.tip ? ` title="${esc(x.tip)}" style="text-decoration:underline dotted"` : ""}>${esc(n > 1 ? (/^1\s/.test(x.name) ? x.name.replace(/^1\s/, n+" ") : n+" × "+x.name) : x.name)}</span>`;
+    });
+    tk += k; tp += p;
+    h += `<div class="mealrow"><div class="ms">${esc(sl.slot)}</div><div>${names.join(" + ")}<div class="meta">~${k} kcal · ~${p} g đạm</div></div></div>`;
+  }
+  const t = (MEALS.targets || {})[P.type] || {};
+  h += `<div class="mealrow tot"><div class="ms">Tổng</div><div><b>~${tk} kcal · ~${tp} g đạm</b>${t.kcal ? ` <span class="meta">(mục tiêu ~${t.kcal} kcal, ≥${t.protein} g đạm)</span>` : ""}</div></div>`;
+  if (MEALS.note) h += `<div class="meta" style="margin-top:4px">${esc(MEALS.note)}</div>`;
+  h += `</div>`;
+  return h;
+}
+
 let PROGS = null;
 function renderPrograms(pid){
   if (!PROGS) return `<div class="card meta">Chưa có dữ liệu 5 bộ giáo án.</div>`;
@@ -474,6 +541,7 @@ async function load(){
     const [r, g] = await Promise.all([fetch("run.json",{cache:"no-store"}).then(x=>x.json()), fetch("gym.json",{cache:"no-store"}).then(x=>x.json())]);
     RUN = r; GYM = g;
     try { const pr = await fetch("programs.json",{cache:"no-store"}); if (pr.ok) PROGS = await pr.json(); } catch(_) {}
+    try { const mr = await fetch("an-uong.json",{cache:"no-store"}); if (mr.ok) MEALS = await mr.json(); } catch(_) {}
     for (const d of RUN.days || []) {
       // stray "True"/"False" tokens left by a script in some details: drop them
       if (d.details) d.details = d.details.replace(/\s*\b(True|False)\b\s*/g, " ").trim();
