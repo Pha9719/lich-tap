@@ -440,16 +440,18 @@ function mealPlanFor(s){
     // main dishes (≥400 kcal) already eaten today: lunch and dinner must not repeat one
     const picked = [], mains = new Set();
     const isMain = id => (+(D[id] || {}).kcal || 0) >= 400;
+    // dish family by its first two words ("Cơm tấm sườn + ốp la" and "+ chả" are both "cơm tấm")
+    const fam = id => ((D[id] || {}).name || id).toLowerCase().split(/\s+/).slice(0,2).join(" ");
     T.slots.forEach((sl, i) => {
       const opts = sl.options || [];
       let choice = opts[0] || [];
       for (let k = 0; k < opts.length; k++){
         const o = opts[(dayNum(d) + i*2 + k) % opts.length];
         const overLimit = o.some(id => D[id] && D[id].limit_per_week && (used[id]||0) >= D[id].limit_per_week);
-        const repeat = o.some(id => isMain(id) && mains.has(id));
+        const repeat = o.some(id => isMain(id) && mains.has(fam(id)));
         if (!overLimit && !repeat && o.every(id => dishAllowed(D[id], sl.slot, d))) { choice = o; break; }
       }
-      choice.filter(isMain).forEach(id => mains.add(id));
+      choice.filter(isMain).forEach(id => mains.add(fam(id)));
       choice.forEach(id => used[id] = (used[id]||0) + 1);
       picked.push({slot: slotLabel(sl.slot, d), ids: choice});
     });
