@@ -31,7 +31,17 @@
     "nuoc_dien_giai": { "name": "Nước điện giải / gel", "kcal": 100, "protein": 0, "tip": "Chỉ khi chạy quá ~75 phút; uống từng ngụm", "where": "mang theo" },
     "uc_ga": { "name": "Ức gà chín 150 g (nấu sẵn)", "kcal": 250, "protein": 45, "tip": "Nồi chiên không dầu 15–20 phút", "where": "nhà" },
     "ca": { "name": "Cá chín 150 g (nấu sẵn)", "kcal": 230, "protein": 33, "tip": "Hấp hoặc nồi chiên", "where": "nhà" },
-    "com_trang": { "name": "1 chén cơm trắng", "kcal": 200, "protein": 4, "tip": "Đi kèm ức gà/cá ở nhà", "where": "nhà" }
+    "com_trang": { "name": "1 chén cơm trắng", "kcal": 200, "protein": 4, "tip": "Đi kèm ức gà/cá ở nhà", "where": "nhà" },
+    "pho_bo": { "name": "Phở bò tái chín (tô lớn)", "kcal": 550, "protein": 32, "tip": "Gọi tô lớn hoặc thêm thịt; ít quẩy", "where": "quán/Grab" },
+    "trung_chan": { "name": "Thêm trứng chần", "kcal": 75, "protein": 6, "tip": "Gọi kèm phở/hủ tiếu", "where": "quán" },
+    "goi_cuon": { "name": "Gỏi cuốn tôm thịt (3 cuốn)", "kcal": 300, "protein": 15, "tip": "Đạm thấp, ăn kèm món chính; chấm tương vừa phải", "where": "quán/Grab" },
+    "hu_tieu": { "name": "Hủ tiếu Nam Vang (tô đặc biệt)", "kcal": 650, "protein": 35, "tip": "Gọi đặc biệt cho nhiều thịt, tôm, gan", "where": "quán/Grab" },
+    "banh_cuon": { "name": "Bánh cuốn chả lụa", "kcal": 450, "protein": 18, "tip": "Ít đạm: thêm trứng hoặc sữa", "where": "quán/Grab" },
+    "com_ga_luoc": { "name": "Cơm gà luộc/hấp (bỏ da)", "kcal": 650, "protein": 40, "tip": "Chọn đùi hoặc ức, bỏ da; nhẹ hơn gà xối mỡ", "where": "quán/Grab" },
+    "com_van_phong": { "name": "Cơm văn phòng (sườn/cá kho + canh + rau)", "kcal": 750, "protein": 35, "tip": "Chọn 1 món mặn đạm + canh + rau", "where": "Grab" },
+    "bo_kho": { "name": "Bò kho bánh mì", "kcal": 650, "protein": 32, "tip": "Xin thêm thịt, bớt nước béo", "where": "quán/Grab" },
+    "mi_quang": { "name": "Mì Quảng gà/tôm thịt", "kcal": 600, "protein": 30, "tip": "Thêm trứng cút hoặc trứng", "where": "quán/Grab" },
+    "bun_cha": { "name": "Bún chả Hà Nội", "kcal": 650, "protein": 30, "tip": "Nhiều rau sống; nem rán ăn ít", "where": "quán/Grab" }
   },
   "day_types": {
     "train": {
@@ -41,7 +51,10 @@
           ["banhmi_thit", "trung_them", "sua_khong_duong"],
           ["bun_thit_nuong"],
           ["xoi_man", "trung_them"],
-          ["banhmi_thit", "trung_luoc"]
+          ["banhmi_thit", "trung_luoc"],
+          ["pho_bo", "sua_khong_duong"],
+          ["banh_cuon", "trung_luoc"],
+          ["bo_kho"]
         ] },
         { "slot": "Trưa (Grab)", "options": [
           ["comtam_suon_opla"],
@@ -49,7 +62,12 @@
           ["bun_thit_nuong_nem"],
           ["bunbo_them_thit", "trung_them"],
           ["bunbo_them_thit", "tiet_trung"],
-          ["bittet"]
+          ["bittet"],
+          ["com_ga_luoc", "trung_them"],
+          ["com_van_phong"],
+          ["hu_tieu", "trung_chan"],
+          ["bun_cha", "trung_luoc"],
+          ["pho_bo", "trung_chan", "sua_chua"]
         ] },
         { "slot": "17h trước tập", "options": [
           ["whey", "sua_khong_duong", "chuoi"],
@@ -61,7 +79,9 @@
           ["bunbo_them_thit", "tiet_trung"],
           ["bittet"],
           ["comtam_suon_opla"],
-          ["uc_ga", "com_trang", "com_trang", "sua_chua"]
+          ["uc_ga", "com_trang", "com_trang", "sua_chua"],
+          ["pho_bo", "goi_cuon"],
+          ["mi_quang", "trung_them", "sua_chua"]
         ] }
       ]
     },
@@ -80,18 +100,22 @@
         { "slot": "Sau chạy", "options": [
           ["bun_thit_nuong", "whey"],
           ["xoi_man", "whey", "sua_khong_duong"],
-          ["banhmi_thit", "trung_them", "whey", "sua_khong_duong"]
+          ["banhmi_thit", "trung_them", "whey", "sua_khong_duong"],
+          ["pho_bo", "trung_chan", "whey"]
         ] },
         { "slot": "Trưa", "options": [
           ["comtam_suon_opla_cha"],
           ["bunbo_them_thit", "tiet_trung"],
-          ["com_ga_xoi_mo"]
+          ["com_ga_xoi_mo"],
+          ["com_ga_luoc", "trung_them"]
         ] },
         { "slot": "Tối", "options": [
           ["bunbo_them_thit", "trung_them"],
           ["comtam_suon_opla"],
           ["bun_thit_nuong", "trung_them"],
-          ["ca", "com_trang", "com_trang", "sua_chua"]
+          ["ca", "com_trang", "com_trang", "sua_chua"],
+          ["banh_cuon", "goi_cuon"],
+          ["mi_quang", "trung_them"]
         ] }
       ]
     },
@@ -102,20 +126,28 @@
           ["banhmi_thit", "trung_them", "sua_khong_duong"],
           ["bun_thit_nuong"],
           ["xoi_man", "trung_them"],
-          ["banhmi_thit", "trung_luoc"]
+          ["banhmi_thit", "trung_luoc"],
+          ["pho_bo", "sua_khong_duong"],
+          ["banh_cuon", "trung_luoc"],
+          ["bo_kho"]
         ] },
         { "slot": "Trưa (Grab)", "options": [
           ["comtam_suon_opla"],
           ["bun_thit_nuong", "trung_luoc"],
           ["bunbo_them_thit", "trung_them"],
-          ["bunbo_them_thit", "tiet_trung"]
+          ["bunbo_them_thit", "tiet_trung"],
+          ["com_ga_luoc", "trung_them"],
+          ["hu_tieu", "trung_chan"],
+          ["bun_cha", "trung_luoc"]
         ] },
         { "slot": "Tối", "options": [
           ["comtam_suon_opla_cha"],
           ["bunbo_them_thit", "tiet_trung", "sua_chua"],
           ["bittet"],
           ["com_ga_xoi_mo"],
-          ["heo_chien_xu"]
+          ["heo_chien_xu"],
+          ["pho_bo", "goi_cuon", "sua_chua"],
+          ["bo_kho", "trung_them", "sua_chua"]
         ] },
         { "slot": "Tối muộn", "options": [
           ["whey", "sua_chua"],
