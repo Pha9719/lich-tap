@@ -1,5 +1,5 @@
 {
-    "updated":  "2026-12-25",
+    "updated":  "2027-01-01",
     "goals":  {
                   "km_target":  1000,
                   "km_counted_before":  0,
@@ -15,7 +15,7 @@
               },
     "routine":  {
                     "warmup":  "5 phút đi bộ nhanh + 5 phút chạy rất chậm, xoay hông/cổ chân. Buổi có drill: thêm A-skip, B-skip, nâng cao gối, mỗi bài 2 × 20 m.",
-                    "cooldown":  "5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông).",
+                    "cooldown":  "5 phút đi bộ + giãn cơ 5–8 phút (bắp chân, đùi sau, đùi trước, hông). Bài cổ chân ~5 phút (3 lần/tuần, sau mỗi buổi chạy): đứng một chân 3 × 30 giây mỗi bên + đẩy gối về phía tường, gót chạm sàn, 2 × 10 mỗi bên; đau thì bỏ.",
                     "rules":  "Chạy dễ = nói được thành câu, HR TB ≤125 (?) (mốc chạy dễ thật 11/2026: HR 116–124, pace ~8:50–10:20/km; chưa có vùng tim đo thật). Nhìn HR và hơi thở, không nhìn pace. Bước ngắn, nhanh, tiếp đất dưới thân (cadence chạy chậm đang ~140). Strides = 4 × 20 giây tăng tốc êm lên ~85%, đi bộ về hồi. Ngủ \u003c6h đêm trước: rút còn 30 phút chạy dễ hoặc nghỉ. Bỏ buổi thì bỏ, không dồn km bù. Đau bất thường thì dừng. Không chạy ngày Lower; ngày sau Lower chỉ chạy dễ."
                 },
     "weeks":  [
@@ -189,7 +189,7 @@
                      "km":  5,
                      "duration_min":  58,
                      "why":  "Buổi đầu sau HM: kiểm tra chân, mở lại thói quen chạy; 5 km đầu tiên của lộ trình 1000 km.",
-                     "details":  "Chạy dễ 5 km (~48 phút). Chỉ cần chạy xong mà còn dư sức.",
+                     "details":  "Giày: Novablast 6. Chạy dễ 5 km (~48 phút). Chỉ cần chạy xong mà còn dư sức.",
                      "note":  "Buổi chạy ĐẦU TIÊN sau HM 6/12 (~4 tuần nghỉ), Pha dời chạy sang đầu 1/2027. Mục tiêu duy nhất: chạy xong mà thấy còn dư sức. Chạy được sáng CN thì tốt."
                  },
                  {
@@ -208,7 +208,7 @@
                      "km":  5,
                      "duration_min":  58,
                      "why":  "Chạy dễ xây nền aerobic, thứ quyết định FM nhiều hơn tốc độ.",
-                     "details":  "Chạy dễ 5 km (~48 phút).",
+                     "details":  "Giày: Puma Nitro 4. Chạy dễ 5 km (~48 phút).",
                      "note":  "Tối, xong trước 21h30."
                  },
                  {
@@ -227,7 +227,7 @@
                      "km":  5,
                      "duration_min":  58,
                      "why":  "Drill sửa cadence chạy chậm (~140) để chạy dài đỡ tốn sức.",
-                     "details":  "Drill sau khởi động. Chạy dễ 5 km (~48 phút).",
+                     "details":  "Giày: Novablast 6. Drill sau khởi động. Chạy dễ 5 km (~48 phút).",
                      "note":  "Tối, xong trước 21h30."
                  },
                  {
@@ -255,7 +255,7 @@
                      "km":  6,
                      "duration_min":  68,
                      "why":  "Chạy dài đầu chu kỳ: bước 1 trên đường lên 30+ km trước FM.",
-                     "details":  "Sáng sớm, xuất phát trước ~6h30. Chạy dài 6 km (~58 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu.",
+                     "details":  "Giày: Novablast 6. Sáng sớm, xuất phát trước ~6h30. Chạy dài 6 km (~58 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu.",
                      "note":  "Chạy dài đầu tiên của chu kỳ, ngắn có chủ ý."
                  },
                  {
@@ -274,7 +274,7 @@
                      "km":  5,
                      "duration_min":  58,
                      "why":  "Thêm km dễ, giữ chuỗi 3 buổi/tuần: đều quan trọng hơn nhiều.",
-                     "details":  "Chạy dễ 5 km (~48 phút).",
+                     "details":  "Giày: Novablast 6. Chạy dễ 5 km (~48 phút).",
                      "note":  ""
                  },
                  {
@@ -293,7 +293,7 @@
                      "km":  5,
                      "duration_min":  58,
                      "why":  "Strides giữ bước nhẹ, nhanh mà không thêm mệt; drill cho cadence.",
-                     "details":  "Drill sau khởi động. Chạy dễ 5 km (~48 phút), cuối buổi 4 × 20 giây strides.",
+                     "details":  "Giày: Evo SL nếu chân thoải mái, không thì Novablast 6. Drill sau khởi động. Chạy dễ 5 km (~48 phút), cuối buổi 4 × 20 giây strides.",
                      "note":  "Bắt đầu có strides."
                  },
                  {
@@ -321,7 +321,7 @@
                      "km":  8,
                      "duration_min":  87,
                      "why":  "Tăng thời gian trên chân, tập giữ pace đều (bài học HM 6/12 vỡ nửa sau).",
-                     "details":  "Sáng sớm, xuất phát trước ~6h30. Chạy dài 8 km (~77 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Chạy \u003e60 phút: uống 150–200 ml mỗi ~20 phút.",
+                     "details":  "Giày: Novablast 6. Sáng sớm, xuất phát trước ~6h30. Chạy dài 8 km (~77 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Chạy \u003e60 phút: uống 150–200 ml mỗi ~20 phút.",
                      "note":  ""
                  },
                  {
@@ -340,7 +340,7 @@
                      "km":  6,
                      "duration_min":  50,
                      "why":  "Đo VMA để có vùng tim và pace thật cho mọi buổi chất lượng và pace FM.",
-                     "details":  "Sau khởi động: 10 phút chạy dễ + drill + 3 × 20 giây strides. TEST: chạy hết sức ĐỀU 6 phút trên đường phẳng/sân, 2 phút đầu ~90%, 2 phút cuối dồn hết. Ghi quãng đường (m) và HR TB/max. Sau test: đi bộ 3 phút + chạy rất chậm 10 phút. Gửi số cho HLV.",
+                     "details":  "Giày: Evo SL nếu chân thoải mái, không thì Novablast 6. Sau khởi động: 10 phút chạy dễ + drill + 3 × 20 giây strides. TEST: chạy hết sức ĐỀU 6 phút trên đường phẳng/sân, 2 phút đầu ~90%, 2 phút cuối dồn hết. Ghi quãng đường (m) và HR TB/max. Sau test: đi bộ 3 phút + chạy rất chậm 10 phút. Gửi số cho HLV.",
                      "note":  "Chỉ test nếu đêm trước ngủ ≥6h30 và chân không mỏi; không đạt thì đổi chỗ với buổi T5 21/1 (T3 chạy dễ 6 km, T5 test). Cần đồng hồ ghi đúng quãng đường (GPS ổn định)."
                  },
                  {
@@ -359,7 +359,7 @@
                      "km":  6,
                      "duration_min":  67,
                      "why":  "Chạy dễ hồi phục sau test, giữ km tuần.",
-                     "details":  "Drill sau khởi động. Chạy dễ 6 km (~57 phút), cuối buổi 4 × 20 giây strides.",
+                     "details":  "Giày: Novablast 6. Drill sau khởi động. Chạy dễ 6 km (~57 phút), cuối buổi 4 × 20 giây strides.",
                      "note":  ""
                  },
                  {
@@ -387,7 +387,7 @@
                      "km":  8,
                      "duration_min":  87,
                      "why":  "Chạy dài 8 km lần 2: củng cố trước khi lên 10 km.",
-                     "details":  "Sáng sớm, xuất phát trước ~6h30. Chạy dài 8 km (~77 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Chạy \u003e60 phút: uống 150–200 ml mỗi ~20 phút.",
+                     "details":  "Giày: Novablast 6. Sáng sớm, xuất phát trước ~6h30. Chạy dài 8 km (~77 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Chạy \u003e60 phút: uống 150–200 ml mỗi ~20 phút.",
                      "note":  ""
                  },
                  {
@@ -406,7 +406,7 @@
                      "km":  6,
                      "duration_min":  67,
                      "why":  "Chạy dễ nền aerobic, giữ chuỗi.",
-                     "details":  "Chạy dễ 6 km (~57 phút).",
+                     "details":  "Giày: Novablast 6. Chạy dễ 6 km (~57 phút).",
                      "note":  ""
                  },
                  {
@@ -425,7 +425,7 @@
                      "km":  6,
                      "duration_min":  67,
                      "why":  "Drill + strides: kỹ thuật và cadence cho chạy dài.",
-                     "details":  "Drill sau khởi động. Chạy dễ 6 km (~57 phút), cuối buổi 4 × 20 giây strides.",
+                     "details":  "Giày: Puma Nitro 4 nếu chân thoải mái, không thì Novablast 6. Drill sau khởi động. Chạy dễ 6 km (~57 phút), cuối buổi 4 × 20 giây strides.",
                      "note":  ""
                  },
                  {
@@ -453,7 +453,7 @@
                      "km":  10,
                      "duration_min":  106,
                      "why":  "Chạy dài 10 km đầu tiên sau HM: mốc nền cho FM.",
-                     "details":  "Sáng sớm, xuất phát trước ~6h30. Chạy dài 10 km (~96 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Mang nước, uống 150–200 ml mỗi ~20 phút.",
+                     "details":  "Giày: Novablast 6. Sáng sớm, xuất phát trước ~6h30. Chạy dài 10 km (~96 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Mang nước, uống 150–200 ml mỗi ~20 phút.",
                      "note":  "Chạy dài 10 km đầu tiên kể từ HM."
                  },
                  {
@@ -472,7 +472,7 @@
                      "km":  6,
                      "duration_min":  67,
                      "why":  "Tuần giảm tải: giữ cảm giác chạy, để cơ thể hấp thụ 4 tuần tải.",
-                     "details":  "Chạy dễ 6 km (~57 phút).",
+                     "details":  "Giày: Novablast 6. Chạy dễ 6 km (~57 phút).",
                      "note":  "Tuần giảm tải + sát Tết."
                  },
                  {
@@ -491,7 +491,7 @@
                      "km":  5,
                      "duration_min":  58,
                      "why":  "Giữ nhịp trước Tết; bản rút gọn 30 phút vẫn tính đạt.",
-                     "details":  "Drill sau khởi động. Chạy dễ 5 km (~48 phút).",
+                     "details":  "Giày: Evo SL nếu chân thoải mái, không thì Novablast 6. Drill sau khởi động. Chạy dễ 5 km (~48 phút).",
                      "note":  "Sát Tết (28 tháng Chạp (?)), có thể bận dọn nhà/sắm Tết: bản rút gọn 30 phút vẫn tính là đạt."
                  },
                  {
@@ -519,7 +519,7 @@
                      "km":  5,
                      "duration_min":  58,
                      "why":  "Tùy chọn: giữ chuỗi trong Tết, không bắt buộc.",
-                     "details":  "Chạy dễ 5 km hoặc 30–45 phút theo cảm giác.",
+                     "details":  "Giày: Novablast 6. Chạy dễ 5 km hoặc 30–45 phút theo cảm giác.",
                      "note":  "Mùng 2 Tết. Thay buổi chạy dài bằng buổi dễ tùy chọn. Đi chúc Tết, ngủ thất thường thì bỏ, không bù."
                  },
                  {
@@ -538,7 +538,7 @@
                      "km":  6,
                      "duration_min":  67,
                      "why":  "Không để Tết làm đứt chuỗi như 2 tuần 0 km hồi 12/2026.",
-                     "details":  "Chạy dễ 6 km (~57 phút).",
+                     "details":  "Giày: Novablast 6. Chạy dễ 6 km (~57 phút).",
                      "note":  "Mùng 4 Tết, đang nghỉ làm (?): chạy SÁNG 6h–7h thay vì tối nếu dậy được. Về quê/đi xa: chạy cung đường bất kỳ, đổi ngày được nhưng không chạy 2 ngày liền."
                  },
                  {
@@ -557,7 +557,7 @@
                      "km":  6,
                      "duration_min":  67,
                      "why":  "Drill + strides: giữ kỹ thuật trong tuần nghỉ.",
-                     "details":  "Drill sau khởi động. Chạy dễ 6 km (~57 phút), cuối buổi 4 × 20 giây strides.",
+                     "details":  "Giày: Puma Nitro 4 nếu chân thoải mái, không thì Novablast 6. Drill sau khởi động. Chạy dễ 6 km (~57 phút), cuối buổi 4 × 20 giây strides.",
                      "note":  "Mùng 6 Tết, đang nghỉ làm (?): ưu tiên chạy sáng."
                  },
                  {
@@ -585,7 +585,7 @@
                      "km":  10,
                      "duration_min":  106,
                      "why":  "Chạy dài 10 km: giữ mốc chạy dài, không lùi sau Tết.",
-                     "details":  "Sáng sớm, xuất phát trước ~6h30. Chạy dài 10 km (~96 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Mang nước, uống 150–200 ml mỗi ~20 phút.",
+                     "details":  "Giày: Novablast 6. Sáng sớm, xuất phát trước ~6h30. Chạy dài 10 km (~96 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Mang nước, uống 150–200 ml mỗi ~20 phút.",
                      "note":  "Mùng 9 Tết, ngày nghỉ cuối (?). Nếu ăn nhậu Tết nhiều, ngủ ít: rút còn 8 km, không bỏ hẳn."
                  },
                  {
@@ -604,7 +604,7 @@
                      "km":  7,
                      "duration_min":  68,
                      "why":  "Cường độ nhẹ đầu tiên: làm quen chạy nhanh hơn, chuẩn bị tempo và pace FM.",
-                     "details":  "2 km chạy dễ + drill. Phần chính: 6 × (1 phút khó vừa / 2 phút chạy chậm). Khó vừa = vùng từ test VMA 19/1; chưa có test thì RPE 7/10, nói được 2–3 chữ. Còn lại chạy dễ cho đủ 7 km.",
+                     "details":  "Giày: Evo SL nếu chân thoải mái, không thì Novablast 6. 2 km chạy dễ + drill. Phần chính: 6 × (1 phút khó vừa / 2 phút chạy chậm). Khó vừa = vùng từ test VMA 19/1; chưa có test thì RPE 7/10, nói được 2–3 chữ. Còn lại chạy dễ cho đủ 7 km.",
                      "note":  "Buổi chất lượng đầu tiên. Đau/mỏi bất thường thì chuyển thành chạy dễ."
                  },
                  {
@@ -623,7 +623,7 @@
                      "km":  6,
                      "duration_min":  67,
                      "why":  "Chạy dễ + strides sau buổi fartlek, giữ tỷ lệ 80/20.",
-                     "details":  "Drill sau khởi động. Chạy dễ 6 km (~57 phút), cuối buổi 4 × 20 giây strides.",
+                     "details":  "Giày: Novablast 6. Drill sau khởi động. Chạy dễ 6 km (~57 phút), cuối buổi 4 × 20 giây strides.",
                      "note":  "Đi làm lại tuần đầu sau Tết (?)."
                  },
                  {
@@ -651,7 +651,7 @@
                      "km":  11,
                      "duration_min":  116,
                      "why":  "Chạy dài 11 km: tăng ~1 km/tuần, đúng nhịp để lên 30+ km trước FM.",
-                     "details":  "Sáng sớm, xuất phát trước ~6h30. Chạy dài 11 km (~106 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Mang nước, uống 150–200 ml mỗi ~20 phút.",
+                     "details":  "Giày: Novablast 6. Sáng sớm, xuất phát trước ~6h30. Chạy dài 11 km (~106 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Mang nước, uống 150–200 ml mỗi ~20 phút.",
                      "note":  "Tăng 10 → 11 → 12 km thay vì nhảy 10 → 12."
                  },
                  {
@@ -670,7 +670,7 @@
                      "km":  7,
                      "duration_min":  68,
                      "why":  "Fartlek dài hơn (2 phút): tăng sức chịu ở cường độ vừa.",
-                     "details":  "2 km chạy dễ + drill. Phần chính: 5 × (2 phút khó vừa / 2 phút chạy chậm), cùng mức gắng sức tuần trước. Còn lại chạy dễ cho đủ 7 km.",
+                     "details":  "Giày: Puma Nitro 4 nếu chân thoải mái, không thì Novablast 6. 2 km chạy dễ + drill. Phần chính: 5 × (2 phút khó vừa / 2 phút chạy chậm), cùng mức gắng sức tuần trước. Còn lại chạy dễ cho đủ 7 km.",
                      "note":  ""
                  },
                  {
@@ -689,7 +689,7 @@
                      "km":  7,
                      "duration_min":  76,
                      "why":  "Chạy dễ + strides, giữ km tuần trước chạy dài 12 km.",
-                     "details":  "Drill sau khởi động. Chạy dễ 7 km (~66 phút), cuối buổi 4 × 20 giây strides.",
+                     "details":  "Giày: Novablast 6. Drill sau khởi động. Chạy dễ 7 km (~66 phút), cuối buổi 4 × 20 giây strides.",
                      "note":  ""
                  },
                  {
@@ -717,7 +717,7 @@
                      "km":  12,
                      "duration_min":  125,
                      "why":  "Chạy dài 12 km, dài nhất giai đoạn: nền để tháng 3 lên 13–16 km.",
-                     "details":  "Sáng sớm, xuất phát trước ~6h30. Chạy dài 12 km (~115 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Mang nước, uống 150–200 ml mỗi ~20 phút.",
+                     "details":  "Giày: Novablast 6. Sáng sớm, xuất phát trước ~6h30. Chạy dài 12 km (~115 phút) dễ đều, HR ≤125–130 (?), nửa sau không nhanh hơn nửa đầu. Mang nước, uống 150–200 ml mỗi ~20 phút.",
                      "note":  "Chạy dài 12 km, dài nhất của giai đoạn. Tuần sau (1/3) là tuần giảm tải."
                  }
              ]
