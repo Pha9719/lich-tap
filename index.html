@@ -4,159 +4,222 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lịch tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
 <style>
-  :root{
-    --bg:#f6f5f2; --card:#fff; --ink:#1d1d1b; --muted:#6b6a66; --line:#e4e2dc;
-    --run:#2f6fb0; --run-bg:#e8f0f9; --gym:#b5562b; --gym-bg:#f8ebe4;
-    --rest:#8a8984; --special:#7a5aa6; --special-bg:#f0ebf7; --today:#1d1d1b;
-  }
+  :root{color-scheme:light dark;
+    --bg:#fbf6f1; --card:#fff; --ink:#1c1310; --muted:#6d5f59; --line:#e7dbd2;
+    --run:#bb2f17; --run-bg:#fbe5de; --gym:#1f3fc4; --gym-bg:#e4e9fc;
+    --rest:#8d7f78; --special:#7d5900; --special-bg:#fdf0c4; --today:#1c1310;
+    --track:#c4331a; --chalk:#fff8f2; --plate:#ffc91f; --grass:#1f6b45}
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#151514; --card:#1f1f1d; --ink:#ecebe7; --muted:#9e9c96; --line:#33322f;
-      --run:#7fb0e6; --run-bg:#1c2a38; --gym:#e8956c; --gym-bg:#382218;
-      --special:#b79ae0; --special-bg:#2a2236; --today:#ecebe7; }
+    :root{--bg:#1a100d; --card:#271915; --ink:#fbeee7; --muted:#c0a79d; --line:#45302a;
+      --run:#ff8b6e; --run-bg:#4a1d13; --gym:#a3b6ff; --gym-bg:#1e2a5e;
+      --special:#ffd24a; --special-bg:#40310a; --today:#fbeee7; --track:#a92a14}
   }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-  main{max-width:1040px;margin:0 auto;padding:16px 14px 48px}
-  .month{margin:16px 0}
-  .month h2{font-size:17px;margin:0 0 6px}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
+    font:16px/1.55 "Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif}
+  h1,h2,h3,h4,.num,.tabs a,.bib,.go,.done{font-family:"Barlow Condensed","Segoe UI",sans-serif;font-weight:800;line-height:1.08}
+  main{max-width:1120px;margin:0 auto;padding:22px 16px 56px}
+  a{color:var(--run)}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--plate);outline-offset:2px}
+
+  /* hero: the running track */
+  .hero{position:relative;background:var(--track);color:var(--chalk);overflow:hidden;isolation:isolate}
+  .track{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+  .hin{max-width:1120px;margin:0 auto;padding:14px 16px 40px}
+  .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{flex:none;color:var(--chalk);text-decoration:none;font-size:19px;padding:10px 14px;border-radius:6px}
+  .tabs a:hover{background:#0002}
+  .tabs a.on{background:var(--chalk);color:#a62612}
+  .hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,340px);gap:40px;justify-content:space-between;align-items:center;padding-top:34px}
+  .when{font-size:18px;font-weight:600;margin:0 0 8px}
+  .hero h1{font-size:clamp(44px,7.2vw,84px);margin:0;line-height:.98;text-wrap:balance}
+  .hero p.why1{font-size:18px;max-width:540px;margin:16px 0 0}
+  .hero p.line{font-size:16px;margin:8px 0 0;max-width:34em}
+  .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .go,.done{border:0;border-radius:6px;min-height:48px;padding:10px 20px;font-size:21px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+  .go{background:#7d1c0b;color:var(--chalk)}
+  .done{background:var(--plate);color:#1c1310}
+  .done.on{background:var(--grass);color:#fff}
+  .block .done,.ov-day .done{min-height:44px;font-size:18px;padding:8px 16px;margin-top:10px}
+  .mini .track g,.mini .track path{opacity:.35}
+  .mini .hin{padding-bottom:24px}.mini .hero-h{font-size:clamp(34px,5vw,54px);margin:22px 0 0}
+
+  .bib{position:relative;background:#fffdfa;color:#1c1310;border-radius:5px;transform:rotate(-3deg);box-shadow:12px 14px 0 #5a120659;
+    text-align:center;overflow:hidden;width:100%;max-width:340px;justify-self:end}
+  .bib .hd{background:#1c1310;color:#fffdfa;font-size:25px;padding:13px 44px}
+  .bib.gym .hd{background:#1f3fc4}
+  .bib .n{font-size:190px;line-height:.86;padding:20px 8px 0;letter-spacing:-.02em}
+  .bib .u{font-size:30px;margin-top:4px}
+  .bib .ft{font-size:22px;border-top:3px solid #1c1310;margin:14px 20px 0;padding:10px 0 16px}
+  .bib .pin{position:absolute;width:13px;height:13px;border-radius:50%;background:#8b1f0c;box-shadow:inset 1px 2px 0 #0006}
+  .bib .pin:nth-of-type(1){left:13px;top:13px}.bib .pin:nth-of-type(2){right:13px;top:13px}
+  .bib .pin:nth-of-type(3){left:13px;bottom:13px}.bib .pin:nth-of-type(4){right:13px;bottom:13px}
+
+  /* this week */
+  .wk{margin:0 0 26px}
+  .wk h2,.goal h2,.month h2{font-size:28px;margin:0 0 10px}
+  .wkg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .wkd{border:0;border-radius:6px;background:var(--card);padding:10px 8px;min-height:104px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:5px;box-shadow:inset 0 0 0 1px var(--line)}
+  .wkd .dd{font-size:13px;font-weight:600}
+  .wkd .lb{font-family:"Barlow Condensed","Segoe UI",sans-serif;font-weight:700;font-size:19px;line-height:1.08}
+  .wkd.run{background:var(--track);color:var(--chalk);box-shadow:none}
+  .wkd.gym{background:#1f3fc4;color:#fff;box-shadow:none}
+  .wkd.off .lb{color:var(--muted)}
+  .wkd.now{outline:3px solid var(--plate);outline-offset:1px}
+  .wkd .ok{margin-top:auto;font-size:13px;font-weight:600}
+
+  /* road to 1000 km */
+  .goal{margin:0 0 30px}
+  .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}
+  .figs .num{font-size:clamp(40px,7vw,68px);line-height:.95}
+  .figs .num small{font-size:.42em;font-weight:700;color:var(--muted)}
+  .figs span{font-size:14px;color:var(--muted);display:block;margin-top:4px}
+  .lane{position:relative;height:46px;background:var(--track);border-radius:4px;overflow:hidden;
+    background-image:linear-gradient(#fff8f2,#fff8f2),linear-gradient(#fff8f2,#fff8f2);background-size:100% 3px;background-repeat:no-repeat;background-position:0 5px,0 38px}
+  .lane i{position:absolute;inset:8px auto 8px 0;background:var(--plate)}
+  .lane b{position:absolute;top:0;bottom:0;width:4px;background:#fff8f2}
+  .lanel{position:relative;height:24px;font-size:13px;color:var(--muted)}
+  .lanel span{position:absolute;white-space:nowrap;top:3px}
+  .miles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0 12px;padding:0;list-style:none}
+  .miles li{border-top:4px solid var(--run);padding-top:8px}
+  .miles b{display:block;font-family:"Barlow Condensed","Segoe UI",sans-serif;font-weight:800;font-size:25px;line-height:1.05}
+  .miles span{font-size:14px;color:var(--muted)}
+
+  /* calendar */
+  .month{margin:22px 0}
   .mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-  .mcell{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px;min-height:92px;
-    cursor:pointer;font-size:12px;line-height:1.3;overflow:hidden}
+  .wd{text-align:center;color:var(--muted);font-size:13px;font-weight:600}
+  .mcell{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px;min-height:92px;cursor:pointer;font-size:13px;line-height:1.25;overflow:hidden}
   .mcell.empty{background:transparent;border:0;cursor:default}
-  .mcell.out{opacity:.35;cursor:default}
-  .mcell.sel{outline:2px solid var(--ink)}
-  .mcell.istoday{border:2px solid var(--special)}
-  .mcell .d{font-weight:700;font-size:13px;display:flex;justify-content:space-between}
+  .mcell.out{opacity:.4;cursor:default}
+  .mcell.sel{outline:3px solid var(--ink)}
+  .mcell.istoday{outline:3px solid var(--plate)}
+  .mcell .d{font-weight:700;font-size:14px;display:flex;justify-content:space-between}
   .mcell .d .x{color:var(--special)}
-  .mcell .t{display:block;margin-top:3px;border-radius:4px;padding:2px 4px}
+  .mcell .t{display:block;margin-top:4px;border-radius:4px;padding:3px 5px;font-weight:600}
   .mcell .t.run{background:var(--run-bg);color:var(--run)}
   .mcell .t.gym{background:var(--gym-bg);color:var(--gym)}
-  .mcell .t.sp{color:var(--special);padding:1px 2px;font-size:11px}
-  .mcell .t.opt{opacity:.75;font-style:italic}
-  .goalcard h3{margin:0 0 6px;font-size:16px}
-  .bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0}
-  .bar > i{display:block;height:100%;background:var(--run)}
-  .bar > i.b{background:var(--run-bg)}
-  .goalgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-  .why{font-size:13px;color:var(--run);margin:2px 0 4px}
-  @media (max-width:600px){
-    .mcell{min-height:70px;padding:3px;font-size:10.5px}
-    .mcell .t{padding:1px 2px}
-    .mcell .ic, .mcell .t.sp{display:none}
-  }
-  h1{font-size:20px;margin:4px 0 2px}
-  .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
-  .nav{display:flex;gap:8px;align-items:center;margin:10px 0}
-  .nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;
-    padding:6px 12px;font-size:14px;cursor:pointer}
+  .mcell .t.fin{background:var(--grass);color:#fff}
+  .mcell .t.sp{color:var(--special);padding:1px 2px;font-weight:400}
+  .mcell .t.opt{font-style:italic}
+  .why{font-size:15px;color:var(--run);margin:2px 0 4px}
+  .sub{font-size:14px}
+  .nav{display:flex;gap:8px;align-items:center;margin:14px 0}
+  .nav button{border:1px solid var(--line);background:var(--card);border-radius:6px;min-height:44px;min-width:44px;padding:6px 14px;cursor:pointer}
   .nav .grow{flex:1;text-align:center;font-weight:600}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:12px 0}
   .dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .dayhead h2{font-size:18px;margin:0}
-  .pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;font-weight:600}
+  .dayhead h2{font-size:28px;margin:0}
+  .pill{display:inline-block;font-size:13px;border-radius:4px;padding:2px 9px;font-weight:600}
   .pill.run{background:var(--run-bg);color:var(--run)}
   .pill.gym{background:var(--gym-bg);color:var(--gym)}
   .pill.special{background:var(--special-bg);color:var(--special)}
-  .block{border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:12px 0}
-  .block.run{border-color:var(--run)} .block.gym{border-color:var(--gym)} .block.meal{border-color:#3d9a5b}
-  .block h3{margin:0 0 2px;font-size:16px}
-  .mealrow{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
-  .mealrow .ms{font-weight:600}
-  .mealrow.tot{border-bottom:0}
-  @media (max-width:600px){ .mealrow{grid-template-columns:78px 1fr} }
-  .meta{color:var(--muted);font-size:13px}
-  .note{background:var(--special-bg);color:var(--ink);border-radius:8px;padding:8px 10px;font-size:13px;margin-top:8px}
-  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px}
-  th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{color:var(--muted);font-weight:600;font-size:12px}
+  .shoe{display:inline-block;background:var(--ink);color:var(--bg);border-radius:4px;padding:3px 10px;font-size:14px;font-weight:600;margin:4px 0}
+  .block{margin:18px 0}
+  .block h3{margin:0 0 4px;font-size:25px}
+  .block.run h3{color:var(--run)}.block.gym h3{color:var(--gym)}
+  .mealrow{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .mealrow .ms{font-weight:600}.mealrow.tot{border-bottom:0}
+  .meta{color:var(--muted);font-size:14px}
+  .note{background:var(--special-bg);border-radius:6px;padding:9px 12px;font-size:14px;margin-top:10px}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+  th,td{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:13px}
   td.n{white-space:nowrap}
-  a{color:var(--run)}
-  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-  .cell{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 4px;min-height:64px;
-    cursor:pointer;font-size:11.5px;line-height:1.3;text-align:center}
-  .cell.sel{outline:2px solid var(--today)}
-  .cell.out{opacity:.35;cursor:default}
-  .cell .d{font-weight:700;font-size:13px}
-  .cell .t{display:block;margin-top:3px;border-radius:4px;padding:1px 2px}
-  .cell .t.run{background:var(--run-bg);color:var(--run)}
-  .cell .t.gym{background:var(--gym-bg);color:var(--gym)}
-  .cell .t.sp{background:var(--special-bg);color:var(--special)}
-  .cell.istoday .d{text-decoration:underline}
-  .wd{text-align:center;color:var(--muted);font-size:12px;font-weight:600}
-  .weeknote{font-size:13px;color:var(--muted);margin:6px 2px}
-  .legend{font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-  footer{color:var(--muted);font-size:12px;margin-top:24px}
-  .err{color:#b00020}
-  .tabs{display:flex;gap:6px;margin:6px 0 4px;flex-wrap:wrap}
-  .tabs a{text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);
-    border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
-  .tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .ov-week{margin:18px 0 6px}
-  .ov-week h3{font-size:15px;margin:0}
-  .ov-week .meta{margin-top:2px}
-  .ov-day{display:grid;grid-template-columns:72px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .weeknote{font-size:14px;color:var(--muted);margin:6px 2px}
+  .legend{font-size:14px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+  footer{color:var(--muted);font-size:13px;margin-top:28px}
+  .err{color:var(--run)}
+  .ov-week{margin:30px 0 6px}
+  .ov-week h3{font-size:28px;margin:0}
+  .ov-day{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
   .ov-day:last-child{border-bottom:0}
-  .ov-day .dt{font-weight:700;font-size:13px}
-  .ov-day .dt span{display:block;color:var(--muted);font-weight:500;font-size:12px}
-  .ov-day.today{background:var(--special-bg);border-radius:8px;padding-left:6px;padding-right:6px}
-  .ov-day.rest .ttl{color:var(--muted)}
-  .ov-day.flash{outline:2px solid var(--ink);border-radius:8px;outline-offset:2px}
-  .ov-day{scroll-margin-top:12px}
-  .ttl{font-weight:600}
-  .ttl.run{color:var(--run)} .ttl.gym{color:var(--gym)}
-  .ex{font-size:13px;margin-top:3px;line-height:1.55}
-  .ex b{font-weight:600}
-  .sess-card h4{margin:0 0 4px;font-size:15px;color:var(--gym)}
+  .ov-day .dt{font-weight:600;font-size:14px}
+  .ov-day .km{font-size:58px;line-height:.9;color:var(--run);margin-top:4px}
+  .ov-day .km small{font-size:20px}
+  .ov-day.today{background:var(--special-bg);border-radius:6px;padding-left:8px;padding-right:8px}
+  .ov-day.rest{padding:8px 0}.ov-day.rest .ttl{color:var(--muted);font:inherit}
+  .ov-day.flash{outline:3px solid var(--plate);border-radius:6px;outline-offset:2px}
+  .ttl{font-family:"Barlow Condensed","Segoe UI",sans-serif;font-weight:800;font-size:25px;line-height:1.1}
+  .ttl .meta{font:14px "Be Vietnam Pro","Segoe UI",sans-serif}
+  .ttl.run{color:var(--run)}.ttl.gym{color:var(--gym)}
+  .ex{font-size:15px;margin-top:4px}.ex b{font-weight:600}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-  .chips a{text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
-    border-radius:8px;padding:6px 10px;font-size:13.5px}
-  .chips a.on{border-color:var(--gym);background:var(--gym-bg);color:var(--gym);font-weight:600}
-  .chips a .cur{font-size:11px;color:var(--gym);margin-left:4px}
-  .pday h3{margin:0 0 2px;font-size:16px;color:var(--gym)}
-  .ph-now{border:2px solid var(--special)}
-  .ph-now h2{font-size:18px;margin:4px 0 8px}
+  .chips a{text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:9px 12px;font-size:14px}
+  .chips a.on{background:var(--gym-bg);color:var(--gym);font-weight:600}
+  .chips a .cur{font-size:13px;color:var(--gym);margin-left:4px}
+  .pday h3{margin:0 0 2px;font-size:23px;color:var(--gym)}
+  .ph-now{border:3px solid var(--plate)}
+  .ph-now h2{font-size:30px;margin:4px 0 8px}
   .ph-chart{position:relative;padding-top:18px}
   .ph-bars{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid var(--muted)}
-  .ph-w{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;
-    border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit}
+  .ph-w{flex:1 1 0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;border:0;padding:0;background:none;cursor:pointer}
   .ph-w:hover,.ph-w:focus-visible,.ph-w.on{background:var(--special-bg);outline:0}
   .ph-w i{display:block;background:color-mix(in srgb,var(--run) 38%,var(--card));border-radius:3px 3px 0 0}
   .ph-w i b{display:block;position:absolute;left:0;right:0;bottom:0;background:var(--run)}
   .ph-w.draft i{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--run) 38%,var(--card)) 0 3px,var(--card) 3px 5px)}
   .ph-w.draft i b{opacity:.6}
-  .ph-w .lab{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;white-space:nowrap;line-height:1}
+  .ph-w .lab{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;font-weight:600;white-space:nowrap;line-height:1}
   .ph-w.now::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:4px;background:var(--special);border-radius:2px}
   .ph-strip{display:flex;gap:2px;margin-top:8px}
-  .ph-strip a{min-width:0;text-align:center;text-decoration:none;color:var(--ink);background:var(--line);border-radius:4px;
-    font-size:12px;font-weight:700;padding:5px 0}
+  .ph-strip a{text-align:center;text-decoration:none;color:var(--ink);background:var(--line);border-radius:4px;font-size:13px;font-weight:700;padding:6px 0}
   .ph-strip a.cur{background:var(--special);color:var(--card)}
-  .ph-months{display:flex;gap:2px;font-size:11px;color:var(--muted);margin-top:4px;height:16px}
-  .ph-months span{flex:1 1 0;min-width:0;overflow:visible;white-space:nowrap}
-  .ph-tip{min-height:42px;font-size:13.5px;margin-top:8px}
+  .ph-months{display:flex;gap:2px;font-size:12px;color:var(--muted);margin-top:4px;height:18px}
+  .ph-months span{flex:1 1 0;overflow:visible;white-space:nowrap}
+  .ph-tip{min-height:44px;font-size:14px;margin-top:8px}
   .ph-key{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
-  .ph-card{scroll-margin-top:12px}
-  .ph-card h3{margin:0;font-size:17px}
-  .ph-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
-  .ph-two .block{margin:0}
-  .ph-two dl{margin:6px 0 0;font-size:13.5px}
-  .ph-two dt{color:var(--muted);font-size:12px;margin-top:6px}
-  .ph-two dd{margin:0}
-  @media (max-width:600px){ .ph-two{grid-template-columns:1fr} .ph-bars{height:140px;gap:1px} }
+  .ph-card{scroll-margin-top:12px}.ph-card h3{margin:0;font-size:25px}
+  .ph-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}
+  .ph-two .block{margin:0}.ph-two dl{margin:6px 0 0;font-size:14px}
+  .ph-two dt{color:var(--muted);font-size:13px;margin-top:6px}.ph-two dd{margin:0}
+  .bit{position:fixed;width:10px;height:16px;z-index:9;pointer-events:none}
+  @media (max-width:760px){
+    .hgrid{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:22px}
+    .bib{justify-self:center;max-width:290px}.bib .n{font-size:150px}
+    .hero h1{font-size:clamp(42px,12vw,62px)}
+    .track g,.track path{opacity:.45}
+    .miles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:600px){
+    .wkg{grid-template-columns:minmax(0,1fr)}
+    .wkd{min-height:46px;flex-direction:row;align-items:center;gap:12px;padding:8px 12px}
+    .wkd .dd{width:62px}.wkd .ok{margin:0 0 0 auto}
+    .mcell{min-height:70px;padding:3px;font-size:11.5px}.mcell .t{padding:2px 3px;overflow-wrap:anywhere}.mcell .t.sp{display:none}
+    .mealrow{grid-template-columns:78px 1fr}.ph-two{grid-template-columns:1fr}.ph-bars{height:140px;gap:1px}
+    .ov-day{grid-template-columns:68px 1fr;gap:10px}.ov-day .km{font-size:44px}
+    .card{overflow-x:auto}
+  }
 </style>
 </head>
 <body>
+<header class="hero" id="hero">
+  <svg class="track" viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <g fill="none" stroke="#00000018" stroke-width="45"><circle cx="1080" cy="700" r="267"/><circle cx="1080" cy="700" r="357"/><circle cx="1080" cy="700" r="447"/></g>
+    <circle cx="1080" cy="700" r="200" fill="#1f6b45"/><circle cx="1080" cy="700" r="140" fill="#2a7c53"/>
+    <g fill="none" stroke="#fff8f2" stroke-width="4"><circle cx="1080" cy="700" r="200"/><circle cx="1080" cy="700" r="245"/><circle cx="1080" cy="700" r="290"/><circle cx="1080" cy="700" r="335"/><circle cx="1080" cy="700" r="380"/><circle cx="1080" cy="700" r="425"/><circle cx="1080" cy="700" r="470"/><circle cx="1080" cy="700" r="515"/></g>
+    <path d="M907 600 634 442" stroke="#fff8f2" stroke-width="8"/>
+    <g fill="#fff8f2" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="34" text-anchor="middle">
+      <text transform="translate(864 543) rotate(35)">2</text><text transform="translate(828 517) rotate(35)">3</text><text transform="translate(791 490) rotate(35)">4</text><text transform="translate(755 464) rotate(35)">5</text><text transform="translate(718 437) rotate(35)">6</text><text transform="translate(682 411) rotate(35)">7</text>
+    </g>
+  </svg>
+  <div class="hin">
+    <nav class="tabs" aria-label="Các trang">
+      <a href="#" id="tab-day">Tổng quan</a>
+      <a href="#giaidoan" id="tab-phase">Giai đoạn</a>
+      <a href="#gym" id="tab-gym">Giáo án Gym</a>
+      <a href="#chay" id="tab-run">Giáo án Chạy</a>
+      <a href="#giaoan" id="tab-prog">5 bộ giáo án Gym</a>
+    </nav>
+    <div id="heroBody"><h1 class="hero-h">Lịch tập chạy + gym</h1></div>
+  </div>
+</header>
 <main>
-  <h1>Lịch tập chạy + gym</h1>
-  <div class="sub" id="range">Đang tải…</div>
-  <nav class="tabs">
-    <a href="#" id="tab-day">Tổng quan</a>
-    <a href="#giaidoan" id="tab-phase">Giai đoạn</a>
-    <a href="#gym" id="tab-gym">Giáo án Gym</a>
-    <a href="#chay" id="tab-run">Giáo án Chạy</a>
-    <a href="#giaoan" id="tab-prog">5 bộ giáo án Gym</a>
-  </nav>
+  <div class="sub meta" id="range" hidden></div>
 
   <div id="overview" hidden></div>
 
@@ -164,8 +227,8 @@
   <div id="goals"></div>
 
   <div class="legend">
-    <span><span class="pill run">🏃 Chạy</span></span>
-    <span><span class="pill gym">🏋️ Gym</span></span>
+    <span><span class="pill run">Chạy</span></span>
+    <span><span class="pill gym">Gym</span></span>
     <span><span class="pill special">! Lưu ý / ngày đặc biệt</span></span>
     <span>Bấm một ngày để xem chi tiết bên dưới</span>
   </div>
@@ -222,24 +285,24 @@ function renderDay(){
 
   // Run
   if (r && r.type && r.type !== "rest"){
-    h += `<div class="block run"><h3>🏃 ${esc(r.title)}${r.type==="optional"?" (tùy chọn)":""}</h3>`;
+    h += `<div class="block run"><h3>${esc(r.title)}${r.type==="optional"?" (tùy chọn)":""}</h3>`;
     const m = [];
     if (r.km) m.push(`${r.km} km`);
     if (r.duration_min) m.push(`~${r.duration_min} phút`);
     if (m.length) h += `<div class="meta">${esc(m.join(" · "))}</div>`;
-    if (r.why) h += `<div class="why">🎯 ${esc(r.why)}</div>`;
-    if (r.details) h += `<div>${esc(r.details)}</div>`;
+    if (r.why) h += `<div class="why">${esc(r.why)}</div>`;
+    const sh = shoeOf(r); if (sh.shoe) h += `<div class="shoe">Giày: ${esc(sh.shoe)}</div>`; if (sh.rest) h += `<div>${esc(sh.rest)}</div>`;
     const R = RUN.routine;
     if (R){
       const rr = [R.warmup && `<b>Khởi động:</b> ${esc(R.warmup)}`, R.cooldown && `<b>Kết thúc:</b> ${esc(R.cooldown)}`, R.rules && `<b>Luật:</b> ${esc(R.rules)}`].filter(Boolean);
       if (rr.length) h += `<div class="meta" style="margin-top:6px">${rr.join("<br>")}</div>`;
     }
-    h += `</div>`;
+    h += doneBtn(sel,"run") + `</div>`;
   }
   // Gym
   if (g && g.session){
     const s = (GYM.sessions || {})[g.session] || {};
-    h += `<div class="block gym"><h3>🏋️ ${esc(g.title || s.name || g.session)}${g.optional?" (tùy chọn)":""}</h3>`;
+    h += `<div class="block gym"><h3>${esc(g.title || s.name || g.session)}${g.optional?" (tùy chọn)":""}</h3>`;
     if (s.duration_min) h += `<div class="meta">~${s.duration_min} phút</div>`;
     if (s.exercises && s.exercises.length){
       h += `<table><thead><tr><th>Bài</th><th>Set×rep</th><th>RIR</th><th>Nghỉ</th><th>Mức tạ</th></tr></thead><tbody>`;
@@ -249,10 +312,10 @@ function renderDay(){
       }
       h += `</tbody></table>`;
     }
-    h += `</div>`;
+    h += doneBtn(sel,"gym") + `</div>`;
   }
   if ((!r || !r.type || r.type === "rest") && !(g && g.session)){
-    h += `<div class="block"><h3>😴 Nghỉ</h3><div class="meta">Không có buổi chạy hay gym.</div></div>`;
+    h += `<div class="block"><h3>Nghỉ</h3><div class="meta">Không có buổi chạy hay gym.</div></div>`;
   }
   for (const n of dayNotes(sel)) h += `<div class="note">${esc(n)}</div>`;
   h += mealBlock(sel);
@@ -309,8 +372,8 @@ function monthsHTML(mode){
         : [g && !(g && !g.session && isLabelNote(g.note)) && g.note].filter(Boolean);
       let inner = `<div class="d"><span>${parse(s).getUTCDate()}</span>${notes.length?`<span class="x" title="${esc(notes.join(" | "))}">!</span>`:""}</div>`;
       if (!out){
-        if (showRun && r && r.type && r.type !== "rest") inner += `<span class="t run${r.type==="optional"?" opt":""}"><span class="ic">🏃 </span>${esc(runLabel(r))}</span>`;
-        if (showGym && g && g.session) inner += `<span class="t gym${g.optional?" opt":""}"><span class="ic">🏋️ </span>${esc(gymLabel(g))}${g.optional?" ?":""}</span>`;
+        if (showRun && r && r.type && r.type !== "rest") inner += `<span class="t run${isDone(s,"run")?" fin":""}${r.type==="optional"?" opt":""}">${esc(runLabel(r))}</span>`;
+        if (showGym && g && g.session) inner += `<span class="t gym${isDone(s,"gym")?" fin":""}${g.optional?" opt":""}">${esc(gymLabel(g))}${g.optional?" ?":""}</span>`;
         // note text only on days without a session (holidays, Tết…); otherwise the "!" is enough
         if (notes.length && !(showRun && r && r.type && r.type !== "rest") && !(showGym && g && g.session)) inner += `<span class="t sp">${esc(notes[0].length > 38 ? notes[0].slice(0,36)+"…" : notes[0])}</span>`;
       }
@@ -325,38 +388,143 @@ function monthsHTML(mode){
 function renderWeekNote(){
   const rw = findWeek(RUN.weeks, sel), gw = findWeek(GYM.weeks, sel);
   const parts = [];
-  if (rw) parts.push(`<b>Chạy tuần ${short(mondayOf(sel))}:</b> ${rw.label ? esc(rw.label)+" · " : ""}${rw.total_km != null ? esc(rw.total_km)+" km" : ""}${rw.cum_km != null ? ` (cộng dồn ${esc(rw.cum_km)} km)` : ""}${rw.purpose ? " — 🎯 "+esc(rw.purpose) : rw.note ? " — "+esc(rw.note) : ""}`);
+  if (rw) parts.push(`<b>Chạy tuần ${short(mondayOf(sel))}:</b> ${rw.label ? esc(rw.label)+" · " : ""}${rw.total_km != null ? esc(rw.total_km)+" km" : ""}${rw.cum_km != null ? ` (cộng dồn ${esc(rw.cum_km)} km)` : ""}${rw.purpose ? " — "+esc(rw.purpose) : rw.note ? " — "+esc(rw.note) : ""}`);
   if (gw) parts.push(`<b>Gym:</b> mẫu tuần ${esc(gw.template)}${gw.reason ? " — "+esc(gw.reason) : ""}`);
   document.getElementById("weeknote").innerHTML = parts.join("<br>");
 }
 
-function renderGoals(){
-  const G = RUN.goals;
-  const el = document.getElementById("goals");
-  if (!G){ el.innerHTML = ""; return; }
-  const today = todayVN();
-  const target = G.km_target || 1000;
-  const before = Number(G.km_counted_before) || 0;
-  const planned = (RUN.days||[]).reduce((a,d)=>a+(Number(d.km)||0),0);
-  const plannedToDate = (RUN.days||[]).filter(d=>d.date<=today).reduce((a,d)=>a+(Number(d.km)||0),0);
-  const pct = x => Math.min(100, x/target*100).toFixed(1);
-  let h = `<div class="card goalcard"><div class="goalgrid">`;
-  h += `<div><h3>🎯 ${target} km</h3>
-    <div class="bar"><i style="width:${pct(before+plannedToDate)}%"></i></div>
-    <div class="meta">${before ? `Đã tính trước: ${before} km${G.km_counted_asof?` (tới ${esc(G.km_counted_asof)})`:""}. ` : ""}Theo kế hoạch tới hôm nay: ${(before+plannedToDate).toFixed(0)} km. Hết lịch này (${short(last)}): ${(before+planned).toFixed(0)}/${target} km.${G.km_eta ? ` Dự kiến chạm ${target} km: ${esc(G.km_eta)}.` : ""}</div>
-    <div class="meta">Số theo kế hoạch, chưa phải km đã chạy thật.</div></div>`;
-  const M = G.marathon || {};
-  let cd = "";
-  if (M.date && /^\d{4}-\d{2}-\d{2}$/.test(M.date)){
-    const days = Math.round((parse(M.date) - parse(today))/86400000);
-    cd = ` · còn ${days} ngày (~${Math.round(days/7)} tuần)`;
-  }
-  h += `<div><h3>🏁 Full Marathon</h3>
-    <div class="meta">${esc([M.name, M.date ? "ngày "+M.date : null, M.target ? "mục tiêu "+M.target : null].filter(Boolean).join(" · ") || "Chưa chốt giải/ngày")}${cd}</div>
-    ${G.phase_note ? `<div style="margin-top:6px;font-size:13.5px">${esc(G.phase_note)}</div>` : ""}</div>`;
-  h += `</div></div>`;
-  el.innerHTML = h;
+// ---- motivation layer: hero bib, this week, check-ins (saved on this device only) ----
+const isRunDay = s => { const r = runDays[s]; return !!(r && r.type && r.type !== "rest"); };
+const isGymDay = s => { const g = gymDays[s]; return !!(g && g.session); };
+const DONE_KEY = "lichtap.done";
+let DONE = {};
+try { DONE = JSON.parse(localStorage.getItem(DONE_KEY)) || {}; } catch(_) {}
+const isDone = (s, k) => !!DONE[s + "|" + k];
+function doneBtn(s, k){
+  if (s > todayVN()) return "";
+  const on = isDone(s, k);
+  return `<button type="button" class="done${on?" on":""}" data-done="${s}|${k}" aria-pressed="${on}">${on ? "Đã xong ✓" : "Xong buổi này"}</button>`;
 }
+// "Giày: X. ..." at the start of details becomes its own tag
+function shoeOf(r){
+  const m = /^Giày:\s*([^.]+)\.\s*/.exec(r.details || "");
+  return m ? {shoe:m[1], rest:r.details.slice(m[0].length)} : {shoe:"", rest:r.details || ""};
+}
+const LINES = {
+  easy:"Chạy chậm mới là chạy đúng. Nói được thành câu là chuẩn.",
+  long:"Nửa đầu ghìm lại, để nửa sau vẫn còn khỏe.",
+  quality:"Nhanh đúng đoạn cần nhanh, còn lại thả lỏng.",
+  optional:"Thích thì chạy. Nghỉ cũng không mất gì.",
+  gym:"Rep cuối vẫn đúng form thì mới tính."
+};
+function nextSession(mode){
+  const t = todayVN();
+  for (let s = t < first ? first : t; s <= last; s = addDays(s,1)){
+    if (mode !== "gym" && isRunDay(s) && !isDone(s,"run")) return {s, k:"run"};
+    if (mode !== "run" && isGymDay(s) && !isDone(s,"gym")) return {s, k:"gym"};
+  }
+  return null;
+}
+function renderHero(mode){
+  const el = document.getElementById("heroBody"), box = document.getElementById("hero");
+  const mini = mode === "phase" || mode === "prog";
+  box.classList.toggle("mini", mini);
+  if (mini){ el.innerHTML = `<h1 class="hero-h">${mode === "phase" ? "Từ 5 km tới vạch đích 42 km" : "5 bộ giáo án Gym"}</h1>`; return; }
+  const n = nextSession(mode), t = todayVN();
+  if (!n){ el.innerHTML = `<h1 class="hero-h">Xong hết lịch này rồi!</h1>`; return; }
+  const r = runDays[n.s], g = gymDays[n.s], run = n.k === "run";
+  const S = run ? {} : (GYM.sessions || {})[g.session] || {};
+  const title = run ? r.title : (g.title || S.name || g.session);
+  const gap = Math.round((parse(n.s) - parse(t)) / 86400000);
+  const sh = run ? shoeOf(r) : null;
+  const doneToday = ["run","gym"].some(k => isDone(t, k));
+  const head = gap <= 0 ? "Hôm nay lên!" : gap === 1 ? (run ? "Mai lên đường" : "Mai vào tạ") : `Còn ${gap} ngày nữa`;
+  const why = run ? r.why : ((GYM.phases || []).find(p => n.s >= p.start && n.s <= p.end) || {}).theme;
+  const mins = run ? r.duration_min : S.duration_min;
+  const num = run ? (r.km || "") : (S.exercises || []).length || "";
+  el.innerHTML = `<div class="hgrid"><div>
+      <p class="when">${doneToday ? "Hôm nay xong rồi, quá đã. Tiếp theo: " : ""}${esc(title)}, ${esc(fmt(n.s).replace(/\/\d{4}$/,""))}</p>
+      <h1>${head}</h1>
+      ${why ? `<p class="why1">${esc(why)}</p>` : ""}
+      <p class="line">${esc(LINES[run ? r.type : "gym"] || LINES.easy)}</p>
+      <div class="acts">${doneBtn(n.s, n.k)}<button type="button" class="go" data-go="${n.s}">Xem bài tập</button></div>
+    </div>
+    <div class="bib ${n.k}"><span class="pin"></span><span class="pin"></span><span class="pin"></span><span class="pin"></span>
+      <div class="hd">${WD[dow(n.s)]} ${short(n.s)}</div><div class="n">${esc(num)}</div><div class="u">${run ? "km" : "bài gym"}</div>
+      <div class="ft">${esc([sh && sh.shoe.split(" nếu ")[0], mins ? `~${mins} phút` : ""].filter(Boolean).join(" · ") || title)}</div></div></div>`;
+}
+function weekHTML(mode){
+  const t = clamp(todayVN()), m = mondayOf(t);
+  let all = 0, ok = 0, h = "";
+  for (let i = 0; i < 7; i++){
+    const s = addDays(m, i), R = mode !== "gym" && isRunDay(s), G = mode !== "run" && isGymDay(s);
+    const ks = [R && "run", G && "gym"].filter(Boolean), d = ks.filter(k => isDone(s, k)).length;
+    all += ks.length; ok += d;
+    const lb = [R && runLabel(runDays[s]), G && gymLabel(gymDays[s])].filter(Boolean).join(" + ") || "Nghỉ";
+    h += `<button type="button" class="wkd ${R ? "run" : G ? "gym" : "off"}${s === todayVN() ? " now" : ""}" data-go="${s}"><span class="dd">${WD[dow(s)]} ${short(s)}</span><span class="lb">${esc(lb)}</span>${d && d === ks.length ? `<span class="ok">Xong ✓</span>` : ""}</button>`;
+  }
+  return `<section class="wk"><h2>Tuần này${all ? `: ${ok}/${all} buổi đã xong` : " nghỉ"}</h2><div class="wkg">${h}</div></section>`;
+}
+function milestones(){
+  const t = todayVN(), out = []; let best = 0;
+  for (const d of RUN.days || []){
+    if (!isRunDay(d.date)) continue;
+    const test = /test/i.test(d.title || ""), firstRun = !best, longer = d.type === "long" && d.km > best;
+    if (d.km > best && !test) best = d.km;
+    if (d.date < t) continue;
+    if (firstRun) out.push([`Buổi đầu: ${d.km} km`, d.date]);
+    else if (test) out.push(["Test 6 phút", d.date]);
+    else if (longer) out.push([`Lần đầu lên ${d.km} km`, d.date]);
+  }
+  return out.slice(0, 4);
+}
+function renderGoals(){
+  const G = RUN.goals || {}, el = document.getElementById("goals"), t = todayVN();
+  const target = G.km_target || 1000, before = Number(G.km_counted_before) || 0;
+  const sum = f => (RUN.days || []).filter(f).reduce((a, d) => a + (Number(d.km) || 0), 0);
+  const km = before + sum(d => isDone(d.date, "run")), plan = before + sum(() => true);
+  const cnt = k => Object.keys(DONE).filter(x => x.endsWith("|" + k)).length;
+  const M = G.marathon || {}, pct = x => Math.min(100, x / target * 100);
+  const left = d => { const n = Math.round((parse(d) - parse(t)) / 86400000); return n <= 0 ? "hôm nay" : n === 1 ? "ngày mai" : `còn ${n} ngày`; };
+  el.innerHTML = weekHTML("all") + `<section class="goal"><h2>Đường tới ${target} km</h2>
+    <div class="figs"><div><div class="num">${km}<small> / ${target} km</small></div><span>đã chạy</span></div>
+      <div><div class="num">${cnt("run")}</div><span>buổi chạy đã xong</span></div><div><div class="num">${cnt("gym")}</div><span>buổi gym đã xong</span></div></div>
+    <div class="lane"><i style="width:${pct(km)}%"></i><b style="left:${pct(plan)}%"></b></div>
+    <div class="lanel"><span style="left:${pct(plan)}%">${plan} km khi hết lịch này (${short(last)})</span></div>
+    <ul class="miles">${milestones().map(([n, d]) => `<li><b>${esc(n)}</b><span>${WD[dow(d)]} ${short(d)}, ${left(d)}</span></li>`).join("")}</ul>
+    <div class="meta">Full Marathon: ${esc([M.name, M.date, M.target].filter(Boolean).join(" · ") || "chưa chốt giải/ngày")}. ${G.km_eta ? `Dự kiến chạm ${target} km: ${esc(G.km_eta)}.` : ""}</div>
+    ${G.phase_note ? `<div class="meta" style="margin-top:4px">${esc(G.phase_note)}</div>` : ""}
+    <div class="meta" style="margin-top:4px">Km đã chạy cộng theo giáo án của những buổi bạn bấm "Xong", không phải số Garmin. Dấu này chỉ lưu trên máy bạn đang dùng.</div></section>`;
+}
+function burst(x, y){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const C = ["#ffc91f","#1f3fc4","#c4331a","#1f6b45","#fff8f2"];
+  for (let i = 0; i < 34; i++){
+    const b = document.createElement("i"); b.className = "bit"; b.style.cssText = `left:${x}px;top:${y}px;background:${C[i % 5]}`;
+    document.body.append(b);
+    const a = Math.random() * 6.3, v = 90 + Math.random() * 190;
+    b.animate([{transform:"none",opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v - 90}px) rotate(${a*200}deg)`,opacity:1,offset:.5},{transform:`translate(${Math.cos(a)*v*1.2}px,${Math.sin(a)*v + 260}px) rotate(${a*420}deg)`,opacity:0}],
+      {duration:1300,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish = () => b.remove();
+  }
+}
+document.addEventListener("click", e => {
+  const d = e.target.closest("[data-done]"), go = e.target.closest("[data-go]");
+  if (d){
+    const key = d.dataset.done, q = d.getBoundingClientRect();
+    if (DONE[key]) delete DONE[key]; else { DONE[key] = 1; burst(q.left + q.width/2, q.top + q.height/2); }
+    try { localStorage.setItem(DONE_KEY, JSON.stringify(DONE)); } catch(_) {}
+    renderGoals(); render(); route(true);
+    const again = document.querySelector(`main [data-done="${key}"]`) || document.querySelector(`[data-done="${key}"]`);
+    if (again) again.focus({preventScroll:true});
+  } else if (go){
+    const row = document.getElementById("row-" + go.dataset.go);
+    if (row && !document.getElementById("overview").hidden){
+      document.querySelectorAll(".ov-day.flash").forEach(x => x.classList.remove("flash"));
+      row.classList.add("flash"); row.scrollIntoView({behavior:"smooth", block:"start"});
+    } else { sel = clamp(go.dataset.go); render(); document.getElementById("detail").scrollIntoView({behavior:"smooth", block:"start"}); }
+  }
+});
+
 
 function render(){ renderDay(); renderMonths(); renderWeekNote(); }
 
@@ -390,7 +558,7 @@ function renderGymOverview(){
       if (sess){
         const t = g.title || sess.name || g.session;
         h += `<div class="ttl gym">${esc(t)}${g.optional && !/tùy chọn/i.test(t)?" (tùy chọn)":""}${sess.duration_min?` <span class="meta">· ~${sess.duration_min} phút</span>`:""}</div>`;
-        h += `<div class="ex">${(sess.exercises||[]).map(exLine).join("<br>")}</div>`;
+        h += `<div class="ex">${(sess.exercises||[]).map(exLine).join("<br>")}</div>` + doneBtn(s,"gym");
       } else {
         h += `<div class="ttl">Không tập gym</div>`;
       }
@@ -407,24 +575,24 @@ function renderRunOverview(){
   const today = todayVN();
   const G = RUN.goals || {}, R = RUN.routine;
   let h = `<div class="card"><div class="meta">Mỗi ngày ghi rõ buổi chạy, quãng đường, mục đích và cách chạy.</div>`;
-  if (G.phase_note) h += `<div style="margin-top:6px">🏁 ${esc(G.phase_note)}</div>`;
+  if (G.phase_note) h += `<div style="margin-top:6px">${esc(G.phase_note)}</div>`;
   if (R) h += `<div class="meta" style="margin-top:6px">${[R.warmup && `<b>Khởi động mọi buổi:</b> ${esc(R.warmup)}`, R.cooldown && `<b>Kết thúc:</b> ${esc(R.cooldown)}`, R.rules && `<b>Luật:</b> ${esc(R.rules)}`].filter(Boolean).join("<br>")}</div>`;
   h += `</div>`;
   for (const m of weekStarts()){
     const w = findWeek(RUN.weeks, m);
     const head = w ? [w.total_km != null ? `${w.total_km} km` : "", w.cum_km != null ? `cộng dồn ${w.cum_km} km` : ""].filter(Boolean).join(" · ") : "";
-    h += `<div class="ov-week"><h3>Tuần ${short(m)} – ${short(addDays(m,6))}${head ? " · "+esc(head) : ""}</h3>${w ? `<div class="meta">${esc([w.label, w.note].filter(Boolean).join(" — "))}</div>${w.purpose ? `<div class="why">🎯 ${esc(w.purpose)}</div>` : ""}` : ""}</div><div class="card">`;
+    h += `<div class="ov-week"><h3>Tuần ${short(m)} – ${short(addDays(m,6))}${head ? " · "+esc(head) : ""}</h3>${w ? `<div class="meta">${esc([w.label, w.note].filter(Boolean).join(" — "))}</div>${w.purpose ? `<div class="why">${esc(w.purpose)}</div>` : ""}` : ""}</div><div class="card">`;
     for (let i=0;i<7;i++){
       const s = addDays(m,i);
       if (s < first || s > last) continue;
       const r = runDays[s] || {};
       const isRun = r.type && r.type !== "rest";
-      h += `<div id="row-${s}" class="ov-day${s===today?" today":""}${isRun?"":" rest"}">${dayLabel(s)}<div>`;
+      h += `<div id="row-${s}" class="ov-day${s===today?" today":""}${isRun?"":" rest"}"><div>${dayLabel(s)}${isRun && r.km ? `<div class="km num">${esc(r.km)}<small> km</small></div>` : ""}</div><div>`;
       if (isRun){
         const meta = [r.km ? `${r.km} km` : "", r.duration_min ? `~${r.duration_min} phút` : ""].filter(Boolean).join(" · ");
         h += `<div class="ttl run">${esc(r.title)}${r.type==="optional" && !/tùy chọn/i.test(r.title||"")?" (tùy chọn)":""}${meta?` <span class="meta">· ${esc(meta)}</span>`:""}</div>`;
-        if (r.why) h += `<div class="why">🎯 ${esc(r.why)}</div>`;
-        if (r.details) h += `<div class="ex">${esc(r.details)}</div>`;
+        if (r.why) h += `<div class="why">${esc(r.why)}</div>`;
+        const sh = shoeOf(r); if (sh.shoe) h += `<div class="shoe">Giày: ${esc(sh.shoe)}</div>`; if (sh.rest) h += `<div class="ex">${esc(sh.rest)}</div>`; h += doneBtn(s,"run");
       } else {
         h += `<div class="ttl">${esc(r.title || "Nghỉ chạy")}</div>`;
       }
@@ -494,7 +662,7 @@ function mealBlock(s){
   if (!P) return "";
   const D = MEALS.dishes || {};
   let tk = 0, tp = 0;
-  let h = `<div class="block meal"><h3>🍽️ Ăn gì hôm nay <span class="meta">· ${esc(P.label)}</span></h3>`;
+  let h = `<div class="block meal"><h3>Ăn gì hôm nay <span class="meta">· ${esc(P.label)}</span></h3>`;
   for (const sl of P.slots){
     let k = 0, p = 0;
     const count = {};
@@ -596,8 +764,8 @@ function renderPhases(){
     const g = gymOf(p), draft = p.status === "draft";
     h += `<section class="card ph-card${i===cur?" ph-now":""}" id="ph-${i}"><div class="dayhead"><h3>${i+1}. ${esc(p.name)}</h3><div>${i===cur?`<span class="pill special">Đang ở đây</span> `:""}${draft?`<span class="pill" style="background:var(--line)">Bản phác (?)</span>`:""}</div></div>
       <div class="meta">${short(p.start)} – ${short(p.end)}/${parse(p.end).getUTCFullYear()}</div>
-      <div class="ph-two"><div class="block run"><h3>🏃 Chạy</h3><div><b>${esc(p.theme)}</b></div>${phaseRows(p,[["change","Khác trước"],["km","Km mỗi tuần"],["long_run","Chạy dài"],["sessions","Các buổi"],["intensity","Cường độ"],["goal","Cuối giai đoạn cần đạt"]])}</div>`;
-    h += g ? `<div class="block gym"><h3>🏋️ Gym</h3><div><b>${esc(g.theme)}</b></div>${phaseRows(g,[["change","Khác trước"],["sessions","Các buổi"],["upper","Thân trên"],["lower","Thân dưới"],["load","Mức tạ"],["goal","Cuối giai đoạn cần đạt"]])}</div>` : `<div class="block gym"><h3>🏋️ Gym</h3><div class="meta">Chưa có.</div></div>`;
+      <div class="ph-two"><div class="block run"><h3>Chạy</h3><div><b>${esc(p.theme)}</b></div>${phaseRows(p,[["change","Khác trước"],["km","Km mỗi tuần"],["long_run","Chạy dài"],["sessions","Các buổi"],["intensity","Cường độ"],["goal","Cuối giai đoạn cần đạt"]])}</div>`;
+    h += g ? `<div class="block gym"><h3>Gym</h3><div><b>${esc(g.theme)}</b></div>${phaseRows(g,[["change","Khác trước"],["sessions","Các buổi"],["upper","Thân trên"],["lower","Thân dưới"],["load","Mức tạ"],["goal","Cuối giai đoạn cần đạt"]])}</div>` : `<div class="block gym"><h3>Gym</h3><div class="meta">Chưa có.</div></div>`;
     h += `</div></section>`;
   });
   return h;
@@ -616,24 +784,25 @@ function bindPhases(ov){
   });
 }
 
-function route(){
+function route(keep){
   const v = location.hash.replace("#","");
   const ov = document.getElementById("overview"), dv = document.getElementById("dayview");
   const isProg = v === "giaoan" || v.startsWith("giaoan/");
   for (const [id, key] of [["tab-day",""],["tab-phase","giaidoan"],["tab-gym","gym"],["tab-run","chay"],["tab-prog","giaoan"]])
     document.getElementById(id).classList.toggle("on", key === "giaoan" ? isProg : v === key || (key === "" && v !== "gym" && v !== "chay" && v !== "giaidoan" && !isProg));
+  renderHero(isProg ? "prog" : v === "giaidoan" ? "phase" : v === "gym" ? "gym" : v === "chay" ? "run" : "all");
   if (isProg){
     ov.innerHTML = renderPrograms(v.split("/")[1]);
     ov.hidden = false; dv.hidden = true;
-    window.scrollTo(0,0);
+    if (keep !== true) window.scrollTo(0,0);
   } else if (v === "giaidoan"){
     ov.innerHTML = renderPhases();
     ov.hidden = false; dv.hidden = true;
     bindPhases(ov);
-    window.scrollTo(0,0);
+    if (keep !== true) window.scrollTo(0,0);
   } else if (v === "gym" || v === "chay"){
     const mode = v === "gym" ? "gym" : "run";
-    ov.innerHTML = `<div class="legend"><span><span class="pill ${mode}">${mode==="gym"?"🏋️ Gym":"🏃 Chạy"}</span></span><span>Bấm một ngày để nhảy xuống chi tiết</span></div>`
+    ov.innerHTML = weekHTML(mode) + `<div class="legend"><span><span class="pill ${mode}">${mode==="gym"?"Gym":"Chạy"}</span></span><span>Bấm một ngày để nhảy xuống chi tiết</span></div>`
       + monthsHTML(mode)
       + `<h2 style="font-size:17px;margin:22px 0 4px">Chi tiết từng ngày</h2>`
       + (mode === "gym" ? renderGymOverview() : renderRunOverview());
@@ -645,7 +814,7 @@ function route(){
       row.classList.add("flash");
       row.scrollIntoView({behavior:"smooth", block:"start"});
     });
-    window.scrollTo(0,0);
+    if (keep !== true) window.scrollTo(0,0);
   } else {
     ov.hidden = true; dv.hidden = false;
   }
