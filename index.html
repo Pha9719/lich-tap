@@ -40,12 +40,22 @@
   .hero h1{font-size:clamp(44px,7.2vw,84px);margin:0;line-height:.98;text-wrap:balance}
   .hero p.why1{font-size:18px;max-width:540px;margin:16px 0 0}
   .hero p.line{font-size:16px;margin:8px 0 0;max-width:34em}
-  .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .acts{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-top:24px}
   .go,.done{border:0;border-radius:6px;min-height:48px;padding:10px 20px;font-size:21px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
   .go{background:#7d1c0b;color:var(--chalk)}
   .done{background:var(--plate);color:#1c1310}
   .done.on{background:var(--grass);color:#fff}
   .block .done,.ov-day .done{min-height:44px;font-size:18px;padding:8px 16px;margin-top:10px}
+  .logr{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .kmf{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 12px;background:#fffdfa;color:#1c1310;border-radius:6px;font:700 21px/1 "Barlow Condensed","Segoe UI",sans-serif;cursor:text}
+  .kmf input{width:3.1em;border:0;background:none;color:inherit;font:inherit;text-align:right;padding:8px 0;outline:0}
+  .kmf input::placeholder{color:#8a7a72;opacity:1}
+  .kmf:focus-within{outline:3px solid var(--plate);outline-offset:2px}
+  .kmh{font-size:14px;margin:8px 0 0}.kmh.bad{font-weight:700}
+  @media (min-width:761px){.hero .log{display:contents}.hero .go{order:1}.hero .kmh{order:2;flex-basis:100%;margin:0}}
+  main .kmf{box-shadow:inset 0 0 0 1px #b9a79d;min-height:44px;font-size:18px}
+  main .logr{margin-top:10px}main .logr .done{margin-top:0}
+  main .kmh{color:var(--muted)}main .kmh.bad{color:var(--run)}
   .mini .track g,.mini .track path{opacity:.35}
   .mini .hin{padding-bottom:24px}.mini .hero-h{font-size:clamp(34px,5vw,54px);margin:22px 0 0}
 
@@ -400,10 +410,26 @@ const DONE_KEY = "lichtap.done";
 let DONE = {};
 try { DONE = JSON.parse(localStorage.getItem(DONE_KEY)) || {}; } catch(_) {}
 const isDone = (s, k) => !!DONE[s + "|" + k];
+// DONE[key] is 1 (km from the plan) or {km} (km Pha typed in)
+const typedKm = s => { const v = DONE[s + "|run"]; return v && +v.km > 0 ? +v.km : null; };
+const ranKm = s => typedKm(s) ?? (+runDays[s].km || 0);
+const kmTxt = x => x.toLocaleString("vi-VN", {maximumFractionDigits:2, useGrouping:false});
+// "" -> null (use the plan), a number, or NaN when it can't be a distance
+function readKm(txt){
+  const t = txt.trim().toLowerCase().replace(/\s*km$/, "").replace(",", ".");
+  if (!t) return null;
+  const x = /^\d+(\.\d*)?$|^\.\d+$/.test(t) ? Math.round(+t * 100) / 100 : NaN;
+  return x > 0 && x <= 100 ? x : NaN;
+}
 function doneBtn(s, k){
   if (s > todayVN()) return "";
   const on = isDone(s, k);
-  return `<button type="button" class="done${on?" on":""}" data-done="${s}|${k}" aria-pressed="${on}">${on ? "Đã xong ✓" : "Xong buổi này"}</button>`;
+  const btn = `<button type="button" class="done${on?" on":""}" data-done="${s}|${k}" aria-pressed="${on}">${on ? "Đã xong ✓" : "Xong buổi này"}</button>`;
+  if (k !== "run") return btn;
+  const p = kmTxt(+runDays[s].km || 0), v = on ? typedKm(s) : null;
+  return `<div class="log"><div class="logr"><label class="kmf"><input type="text" inputmode="decimal" autocomplete="off" maxlength="9" data-km="${s}" value="${v ? kmTxt(v) : ""}" placeholder="${p}" aria-label="Số km chạy thật, ${fmt(s)}"><span>km</span></label>${btn}</div>
+    <p class="kmh" data-hint="Chạy khác giáo án thì điền km thật. Để trống thì tính ${p} km.">Chạy khác giáo án thì điền km thật. Để trống thì tính ${p} km.</p></div>`;
+
 }
 // "Giày: X. ..." at the start of details becomes its own tag
 function shoeOf(r){
@@ -461,7 +487,7 @@ function weekHTML(mode){
     const ks = [R && "run", G && "gym"].filter(Boolean), d = ks.filter(k => isDone(s, k)).length;
     all += ks.length; ok += d;
     const lb = [R && runLabel(runDays[s]), G && gymLabel(gymDays[s])].filter(Boolean).join(" + ") || "Nghỉ";
-    h += `<button type="button" class="wkd ${R ? "run" : G ? "gym" : "off"}${s === todayVN() ? " now" : ""}" data-go="${s}"><span class="dd">${WD[dow(s)]} ${short(s)}</span><span class="lb">${esc(lb)}</span>${d && d === ks.length ? `<span class="ok">Xong ✓</span>` : ""}</button>`;
+    h += `<button type="button" class="wkd ${R ? "run" : G ? "gym" : "off"}${s === todayVN() ? " now" : ""}" data-go="${s}"><span class="dd">${WD[dow(s)]} ${short(s)}</span><span class="lb">${esc(lb)}</span>${d && d === ks.length ? `<span class="ok">Xong ✓${R && typedKm(s) ? ` ${kmTxt(typedKm(s))} km` : ""}</span>` : ""}</button>`;
   }
   return `<section class="wk"><h2>Tuần này${all ? `: ${ok}/${all} buổi đã xong` : " nghỉ"}</h2><div class="wkg">${h}</div></section>`;
 }
@@ -481,20 +507,20 @@ function milestones(){
 function renderGoals(){
   const G = RUN.goals || {}, el = document.getElementById("goals"), t = todayVN();
   const target = G.km_target || 1000, before = Number(G.km_counted_before) || 0;
-  const sum = f => (RUN.days || []).filter(f).reduce((a, d) => a + (Number(d.km) || 0), 0);
-  const km = before + sum(d => isDone(d.date, "run")), plan = before + sum(() => true);
+  const km = before + (RUN.days || []).filter(d => isDone(d.date, "run")).reduce((a, d) => a + ranKm(d.date), 0);
+  const plan = before + (RUN.days || []).reduce((a, d) => a + (+d.km || 0), 0);
   const cnt = k => Object.keys(DONE).filter(x => x.endsWith("|" + k)).length;
   const M = G.marathon || {}, pct = x => Math.min(100, x / target * 100);
   const left = d => { const n = Math.round((parse(d) - parse(t)) / 86400000); return n <= 0 ? "hôm nay" : n === 1 ? "ngày mai" : `còn ${n} ngày`; };
   el.innerHTML = weekHTML("all") + `<section class="goal"><h2>Đường tới ${target} km</h2>
-    <div class="figs"><div><div class="num">${km}<small> / ${target} km</small></div><span>đã chạy</span></div>
+    <div class="figs"><div><div class="num">${kmTxt(km)}<small> / ${target} km</small></div><span>đã chạy</span></div>
       <div><div class="num">${cnt("run")}</div><span>buổi chạy đã xong</span></div><div><div class="num">${cnt("gym")}</div><span>buổi gym đã xong</span></div></div>
     <div class="lane"><i style="width:${pct(km)}%"></i><b style="left:${pct(plan)}%"></b></div>
     <div class="lanel"><span style="left:${pct(plan)}%">${plan} km khi hết lịch này (${short(last)})</span></div>
     <ul class="miles">${milestones().map(([n, d]) => `<li><b>${esc(n)}</b><span>${WD[dow(d)]} ${short(d)}, ${left(d)}</span></li>`).join("")}</ul>
     <div class="meta">Full Marathon: ${esc([M.name, M.date, M.target].filter(Boolean).join(" · ") || "chưa chốt giải/ngày")}. ${G.km_eta ? `Dự kiến chạm ${target} km: ${esc(G.km_eta)}.` : ""}</div>
     ${G.phase_note ? `<div class="meta" style="margin-top:4px">${esc(G.phase_note)}</div>` : ""}
-    <div class="meta" style="margin-top:4px">Km đã chạy cộng theo giáo án của những buổi bạn bấm "Xong", không phải số Garmin. Dấu này chỉ lưu trên máy bạn đang dùng.</div></section>`;
+    <div class="meta" style="margin-top:4px">Km đã chạy cộng từ những buổi bạn bấm "Xong": có điền km thật thì lấy số đó, để trống thì lấy theo giáo án. Trang không tự lấy số Garmin, và dấu này chỉ lưu trên máy bạn đang dùng.</div></section>`;
 }
 function burst(x, y){
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -507,13 +533,35 @@ function burst(x, y){
       {duration:1300,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish = () => b.remove();
   }
 }
+const saveDone = () => { try { localStorage.setItem(DONE_KEY, JSON.stringify(DONE)); } catch(_) {} };
+// reads the km box next to a button; shows the problem there and returns NaN when it isn't usable
+function kmFrom(inp){
+  const x = readKm(inp.value), bad = Number.isNaN(x), h = inp.closest(".log").querySelector(".kmh");
+  h.textContent = bad ? "Số này chưa đúng. Nhập km từ 0,1 đến 100, ví dụ 5,2." : h.dataset.hint;
+  h.classList.toggle("bad", bad); inp.setAttribute("aria-invalid", bad);
+  return x;
+}
+// editing the km of a finished run: only the totals are redrawn, so the button being tapped stays put
+document.addEventListener("change", e => {
+  const inp = e.target.closest("[data-km]"); if (!inp) return;
+  const key = inp.dataset.km + "|run", x = kmFrom(inp);
+  if (!DONE[key] || Number.isNaN(x)) return;
+  DONE[key] = x ? {km:x} : 1; inp.value = x ? kmTxt(x) : "";
+  saveDone(); renderGoals();
+});
+document.addEventListener("keydown", e => {
+  const inp = e.key === "Enter" && e.target.closest("[data-km]"); if (!inp) return;
+  e.preventDefault();
+  if (DONE[inp.dataset.km + "|run"]) inp.blur(); else inp.closest(".log").querySelector("[data-done]").click();
+});
 document.addEventListener("click", e => {
   const d = e.target.closest("[data-done]"), go = e.target.closest("[data-go]");
   if (d){
     const key = d.dataset.done, q = d.getBoundingClientRect();
-    if (DONE[key]) delete DONE[key]; else { DONE[key] = 1; burst(q.left + q.width/2, q.top + q.height/2); }
-    try { localStorage.setItem(DONE_KEY, JSON.stringify(DONE)); } catch(_) {}
-    renderGoals(); render(); route(true);
+    const log = d.closest(".log"), inp = log && log.querySelector("[data-km]"), x = inp && !DONE[key] ? kmFrom(inp) : null;
+    if (Number.isNaN(x)){ inp.focus(); return; }
+    if (DONE[key]) delete DONE[key]; else { DONE[key] = x ? {km:x} : 1; burst(q.left + q.width/2, q.top + q.height/2); }
+    saveDone(); renderGoals(); render(); route(true);
     const again = document.querySelector(`main [data-done="${key}"]`) || document.querySelector(`[data-done="${key}"]`);
     if (again) again.focus({preventScroll:true});
   } else if (go){
