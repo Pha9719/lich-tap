@@ -115,6 +115,35 @@
   .chips a.on{border-color:var(--gym);background:var(--gym-bg);color:var(--gym);font-weight:600}
   .chips a .cur{font-size:11px;color:var(--gym);margin-left:4px}
   .pday h3{margin:0 0 2px;font-size:16px;color:var(--gym)}
+  .ph-now{border:2px solid var(--special)}
+  .ph-now h2{font-size:18px;margin:4px 0 8px}
+  .ph-chart{position:relative;padding-top:18px}
+  .ph-bars{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid var(--muted)}
+  .ph-w{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;
+    border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit}
+  .ph-w:hover,.ph-w:focus-visible,.ph-w.on{background:var(--special-bg);outline:0}
+  .ph-w i{display:block;background:color-mix(in srgb,var(--run) 38%,var(--card));border-radius:3px 3px 0 0}
+  .ph-w i b{display:block;position:absolute;left:0;right:0;bottom:0;background:var(--run)}
+  .ph-w.draft i{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--run) 38%,var(--card)) 0 3px,var(--card) 3px 5px)}
+  .ph-w.draft i b{opacity:.6}
+  .ph-w .lab{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;white-space:nowrap;line-height:1}
+  .ph-w.now::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:4px;background:var(--special);border-radius:2px}
+  .ph-strip{display:flex;gap:2px;margin-top:8px}
+  .ph-strip a{min-width:0;text-align:center;text-decoration:none;color:var(--ink);background:var(--line);border-radius:4px;
+    font-size:12px;font-weight:700;padding:5px 0}
+  .ph-strip a.cur{background:var(--special);color:var(--card)}
+  .ph-months{display:flex;gap:2px;font-size:11px;color:var(--muted);margin-top:4px;height:16px}
+  .ph-months span{flex:1 1 0;min-width:0;overflow:visible;white-space:nowrap}
+  .ph-tip{min-height:42px;font-size:13.5px;margin-top:8px}
+  .ph-key{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+  .ph-card{scroll-margin-top:12px}
+  .ph-card h3{margin:0;font-size:17px}
+  .ph-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+  .ph-two .block{margin:0}
+  .ph-two dl{margin:6px 0 0;font-size:13.5px}
+  .ph-two dt{color:var(--muted);font-size:12px;margin-top:6px}
+  .ph-two dd{margin:0}
+  @media (max-width:600px){ .ph-two{grid-template-columns:1fr} .ph-bars{height:140px;gap:1px} }
 </style>
 </head>
 <body>
@@ -123,6 +152,7 @@
   <div class="sub" id="range">Đang tải…</div>
   <nav class="tabs">
     <a href="#" id="tab-day">Tổng quan</a>
+    <a href="#giaidoan" id="tab-phase">Giai đoạn</a>
     <a href="#gym" id="tab-gym">Giáo án Gym</a>
     <a href="#chay" id="tab-run">Giáo án Chạy</a>
     <a href="#giaoan" id="tab-prog">5 bộ giáo án Gym</a>
@@ -520,15 +550,86 @@ function renderPrograms(pid){
   return h;
 }
 
+// ---- "Giai đoạn": the long view. RUN.phases / GYM.phases (same start/end) + weekly km ----
+function phaseWeeks(){
+  const out = [];
+  for (const w of RUN.weeks || []){
+    let long = 0;
+    for (let i=0;i<7;i++){ const r = runDays[addDays(w.week_start,i)]; if (r && +r.km > long) long = +r.km; }
+    out.push({s:w.week_start, km:+w.total_km||0, long, draft:false, deload:/giảm tải/i.test(w.label||"")});
+  }
+  const have = new Set(out.map(w => w.s));
+  for (const w of RUN.km_outline || []) if (!have.has(w.week_start))
+    out.push({s:w.week_start, km:+w.km||0, long:+w.long_km||0, draft:true, deload:!!w.deload});
+  const P = RUN.phases || [];
+  return out.filter(w => P.some(p => w.s >= p.start && w.s <= p.end)).sort((a,b) => a.s < b.s ? -1 : 1);
+}
+function phaseRows(o, rows){
+  return `<dl>${rows.filter(([k]) => o[k]).map(([k,t]) => `<dt>${t}</dt><dd>${esc(o[k])}</dd>`).join("")}</dl>`;
+}
+function renderPhases(){
+  const P = RUN.phases || [], G = GYM.phases || [];
+  if (!P.length) return `<div class="card meta">Chưa có dữ liệu giai đoạn.</div>`;
+  const today = todayVN(), W = phaseWeeks(), max = Math.max(1, ...W.map(w => w.km));
+  const gymOf = p => G.find(g => g.start === p.start) || null;
+  const cur = P.findIndex(p => today >= p.start && today <= p.end);
+  let h = "";
+  if (cur >= 0){
+    const p = P[cur], g = gymOf(p);
+    const n = Math.floor((parse(today)-parse(p.start))/604800000)+1, all = Math.round((parse(p.end)-parse(p.start)+86400000)/604800000);
+    h += `<div class="card ph-now"><div class="meta">Bạn đang ở giai đoạn ${cur+1}/${P.length} · tuần ${n}/${all}</div><h2>${esc(p.name)}</h2>
+      <div><b>Chạy:</b> ${esc(p.theme)}</div>${g ? `<div style="margin-top:4px"><b>Gym:</b> ${esc(g.theme)}</div>` : ""}</div>`;
+  }
+  // direct labels: the top week of each phase only
+  const top = new Set(P.map(p => W.filter(w => w.s >= p.start && w.s <= p.end).reduce((a,w) => !a || w.km > a.km ? w : a, null)).filter(Boolean).map(w => w.s));
+  h += `<div class="card"><h3 style="margin:0;font-size:16px">Số km chạy mỗi tuần</h3><div class="ph-chart"><div class="ph-bars">`;
+  h += W.map(w => `<button type="button" class="ph-w${w.draft?" draft":""}${w.s===mondayOf(today)?" now":""}" data-w="${w.s}" aria-label="Tuần ${short(w.s)}: ${w.km} km, buổi dài nhất ${w.long} km${w.draft?", bản phác":""}">${top.has(w.s) || w.long >= 42 ? `<span class="lab" style="bottom:calc(${w.km/max*100}% + 3px)">${w.long >= 42 ? "Race (?)" : w.km}</span>` : ""}<i style="height:${w.km/max*100}%"><b style="height:${w.long/max*100}%"></b></i></button>`).join("");
+  h += `</div><div class="ph-strip">` + P.map((p,i) => {
+    const n = W.filter(w => w.s >= p.start && w.s <= p.end).length;
+    return `<a href="#giaidoan" data-p="${i}" class="${i===cur?"cur":""}" style="flex:${n} ${n} ${(n-1)*2}px" title="${esc(p.name)}">${i+1}</a>`;
+  }).join("") + `</div>`;
+  let pm = "";
+  h += `<div class="ph-months">` + W.map((w,i) => { const m = "T"+(parse(addDays(w.s,3)).getUTCMonth()+1); const nx = W[i+1] && "T"+(parse(addDays(W[i+1].s,3)).getUTCMonth()+1); const t = m !== pm && !(i === 0 && nx !== m) ? m : ""; pm = m; return `<span>${t}</span>`; }).join("") + `</div></div>`;
+  h += `<div class="ph-tip" id="ph-tip" aria-live="polite"><span class="meta">Chạm một cột để xem tuần đó. Chạm số 1–${P.length} để nhảy tới giai đoạn.</span></div>`;
+  h += `<div class="legend"><span><span class="ph-key" style="background:var(--run)"></span>Buổi chạy dài nhất</span><span><span class="ph-key" style="background:color-mix(in srgb,var(--run) 38%,var(--card))"></span>Các buổi còn lại</span><span><span class="ph-key" style="background:repeating-linear-gradient(135deg,var(--run) 0 2px,var(--card) 2px 5px)"></span>Bản phác, chưa lên lịch ngày</span><span><span class="ph-key" style="background:var(--special);height:4px;vertical-align:3px"></span>Tuần này</span></div></div>`;
+  P.forEach((p,i) => {
+    const g = gymOf(p), draft = p.status === "draft";
+    h += `<section class="card ph-card${i===cur?" ph-now":""}" id="ph-${i}"><div class="dayhead"><h3>${i+1}. ${esc(p.name)}</h3><div>${i===cur?`<span class="pill special">Đang ở đây</span> `:""}${draft?`<span class="pill" style="background:var(--line)">Bản phác (?)</span>`:""}</div></div>
+      <div class="meta">${short(p.start)} – ${short(p.end)}/${parse(p.end).getUTCFullYear()}</div>
+      <div class="ph-two"><div class="block run"><h3>🏃 Chạy</h3><div><b>${esc(p.theme)}</b></div>${phaseRows(p,[["change","Khác trước"],["km","Km mỗi tuần"],["long_run","Chạy dài"],["sessions","Các buổi"],["intensity","Cường độ"],["goal","Cuối giai đoạn cần đạt"]])}</div>`;
+    h += g ? `<div class="block gym"><h3>🏋️ Gym</h3><div><b>${esc(g.theme)}</b></div>${phaseRows(g,[["change","Khác trước"],["sessions","Các buổi"],["upper","Thân trên"],["lower","Thân dưới"],["load","Mức tạ"],["goal","Cuối giai đoạn cần đạt"]])}</div>` : `<div class="block gym"><h3>🏋️ Gym</h3><div class="meta">Chưa có.</div></div>`;
+    h += `</div></section>`;
+  });
+  return h;
+}
+function bindPhases(ov){
+  const W = phaseWeeks(), P = RUN.phases || [], tip = document.getElementById("ph-tip");
+  const show = b => {
+    const w = W.find(x => x.s === b.dataset.w), i = P.findIndex(p => w.s >= p.start && w.s <= p.end), gw = findWeek(GYM.weeks, w.s);
+    ov.querySelectorAll(".ph-w.on").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    tip.innerHTML = `<b>Tuần ${short(w.s)} – ${short(addDays(w.s,6))}: ${w.km} km</b>, buổi dài nhất ${w.long} km${w.deload?" · giảm tải":""}${w.draft?" · bản phác (?)":""}<br><span class="meta">Giai đoạn ${i+1}: ${esc(P[i].name)}${gw ? ` · gym mẫu tuần ${esc(gw.template)}` : ""}</span>`;
+  };
+  ov.querySelectorAll(".ph-w").forEach(b => { b.onclick = b.onmouseenter = b.onfocus = () => show(b); });
+  ov.querySelectorAll(".ph-strip a").forEach(a => a.onclick = e => {
+    e.preventDefault(); document.getElementById("ph-" + a.dataset.p).scrollIntoView({behavior:"smooth", block:"start"});
+  });
+}
+
 function route(){
   const v = location.hash.replace("#","");
   const ov = document.getElementById("overview"), dv = document.getElementById("dayview");
   const isProg = v === "giaoan" || v.startsWith("giaoan/");
-  for (const [id, key] of [["tab-day",""],["tab-gym","gym"],["tab-run","chay"],["tab-prog","giaoan"]])
-    document.getElementById(id).classList.toggle("on", key === "giaoan" ? isProg : v === key || (key === "" && v !== "gym" && v !== "chay" && !isProg));
+  for (const [id, key] of [["tab-day",""],["tab-phase","giaidoan"],["tab-gym","gym"],["tab-run","chay"],["tab-prog","giaoan"]])
+    document.getElementById(id).classList.toggle("on", key === "giaoan" ? isProg : v === key || (key === "" && v !== "gym" && v !== "chay" && v !== "giaidoan" && !isProg));
   if (isProg){
     ov.innerHTML = renderPrograms(v.split("/")[1]);
     ov.hidden = false; dv.hidden = true;
+    window.scrollTo(0,0);
+  } else if (v === "giaidoan"){
+    ov.innerHTML = renderPhases();
+    ov.hidden = false; dv.hidden = true;
+    bindPhases(ov);
     window.scrollTo(0,0);
   } else if (v === "gym" || v === "chay"){
     const mode = v === "gym" ? "gym" : "run";
